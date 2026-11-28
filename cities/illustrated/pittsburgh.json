@@ -31,7 +31,7 @@
  },
  "backdrop": [
   {
-   "src": "work/cities_v3/pittsburgh/sprites/skyline2.png",
+   "src": "work/cities_v3/pittsburgh/sprites/skyline2_keyed.png",
    "scale": 2.511,
    "tile": true,
    "speed": 25,
@@ -76,7 +76,8 @@
  "ground_first": true,
  "_notes": [
   "2026-11-24: removed close-up bridges standing on the street with no water under them: landmarks_0.png (a yellow suspension bridge)",
-  "2026-11-27: opening painting removed (its top was cut off by the window: towers/spires/peaks ran off the visible area)."
+  "2026-11-27: opening painting removed (its top was cut off by the window: towers/spires/peaks ran off the visible area).",
+  "2026-11-28: skyline2.png still carried its own painted sky; its ragged top edge showed as a smeared band above the towers. skyline2_keyed.png: painted sky keyed out (edge + colour), checked over the real sky."
  ],
  "single_layer": true,
  "street_speed": 25,
