@@ -206,3 +206,12 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   repeats ~2.6x per ride), eased ridge ends (bridges valleys with the painting's own pale clouds: visible outline). Needs a
   hand-traced ridge mask on far_0.png (RGB is intact under the alpha). Out of streams until fixed; not scheduled for release.
   Seoul: fixed (far_0_crop.png, nosearch), rebuild queued on server 2.
+- 2026-11-29 ~20:55Z BUG FOUND + FIXED: the smooth-motion helpers (strip_s/over_s, deployed 2026-11-28 ~14:55Z) multiplied the
+  layer colours by alpha again, but layers are stored premultiplied -> a dark outline on every soft/semi-transparent edge
+  (Seattle's Rainier, Vancouver's mist "lace", Pittsburgh's tower edges, Seoul's far range). Fixed in illustrated_city.py
+  (verified: Seattle still matches the old renderer, mean diff 1.9/255, no outline). Vancouver's ORIGINAL art is fine with
+  the fix (my far_0_solid* experiments are unused). 24 cities were rendered with the bug: markers cleared, all 55 queued
+  on server 2 (lofi-build-q2f2) with the fixed renderer: vancouver pittsburgh, then the 24, then the old-renderer ones:
+  vancouver pittsburgh amsterdam nashville nyc paris philadelphia phoenix_sedona portland_maine prague reykjavik rio salt_lake_city san_antonio san_diego san_francisco santorini savannah seattle seoul singapore sydney tokyo venice washington_dc  anchorage atlanta austin banff bangkok barcelona boston cairo cape_town charleston chicago detroit dubai edinburgh hallstatt hong_kong honolulu istanbul kansas_city kyoto lake_bled las_vegas lisbon london los_angeles marrakech mexico_city miami minneapolis new_orleans 
+  The slot run moves what is left to the other server as usual. Buggy rides stay in streams until replaced (outlines are
+  thin; removing 22 cities would gut the stream). Seattle's public video is the OLD renderer (no outline).

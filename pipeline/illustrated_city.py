@@ -30,9 +30,10 @@ def strip_s(img, lp, off, base_y, k=1.0):
     o = off % period
     o0 = int(o)
     fr = o - o0
-    a1 = a[:, o0:o0 + W + 1]
-    P = _blend_cols(rgb[:, o0:o0 + W + 1] * a1, fr)
-    A = _blend_cols(a1, fr)
+    # layer colours are stored PREMULTIPLIED (over() adds rgb * k, not rgb * a * k): blend them as they are.
+    # 2026-11-29: multiplying by alpha again here drew dark outlines around every soft edge (Seattle's Rainier).
+    P = _blend_cols(rgb[:, o0:o0 + W + 1], fr)
+    A = _blend_cols(a[:, o0:o0 + W + 1], fr)
     y = int(round(base_y - rgb.shape[0]))
     ya, yb = max(0, y), min(H, y + rgb.shape[0])
     if yb <= ya or k <= 0:
@@ -50,7 +51,7 @@ def over_s(img, rgb, a, x, y, k=1.0):
     h, w = a.shape[:2]
     P = np.zeros((h, w + 1, 3), np.float32)
     A = np.zeros((h, w + 1, 1), np.float32)
-    pm = rgb * a
+    pm = rgb                                   # already premultiplied (see strip_s)
     P[:, :w] += pm * (1 - fr); P[:, 1:] += pm * fr
     A[:, :w] += a * (1 - fr); A[:, 1:] += a * fr
     y = int(y)
