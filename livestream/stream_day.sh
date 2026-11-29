@@ -19,6 +19,7 @@ until [ $(df --output=avail -B1G / | tail -1) -ge ${ASSEMBLE_FREE_GB:-25} ]; do 
 python3 pipeline/livestream_build.py assemble $DAY || { echo "ASSEMBLE FAILED"; exit 1; }
 python3 -c "import sys;sys.path.insert(0,'pipeline');import stream_thumbnail as T;T.make('work/stream/$DAY/stream.mp4','/tmp/thumb_$DAY.jpg')" && curl -sf -X PUT -H "X-Key: $K" --data-binary @/tmp/thumb_$DAY.jpg https://lofitrain-control.jchardukian.workers.dev/obj/control/pkg/thumb_$DAY.jpg
 for f in plan.json music_used.json; do curl -sf -X PUT -H "X-Key: $K" --data-binary @work/stream/$DAY/$f https://lofitrain-control.jchardukian.workers.dev/obj/control/pkg/${DAY}_$f; done
+rm -f work/stream/cut/*.mp4                     # exact-cut pieces are only needed to assemble (~8 GB)
 echo "STREAM FILE READY"
 # wait for the key and the start time
 until [ -s /var/lib/lofitrain/rtmp_$DAY ]; do sleep 30; done

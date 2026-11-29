@@ -181,3 +181,7 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   frames (exact_piece, cached in work/stream/cut by city/frame range/ride version, ~60 MB each) and joins whole files; it
   refuses a file whose video is >2 s shorter than its audio. Local test: 10,762 of 10,764 planned frames. Sun 12am file was
   already assembling with the old code (its last ~6 min freeze); Sun 8am onward has the fix.
+- 2026-11-29 09:50Z: Sun 8am file is the first with exact pieces: video 28,801 s = audio 28,801 s (fix confirmed). The cut
+  cache took 8.4 GB and stale transitions (older than their rides) ~5 GB on server 1 (6.5 GB free with a city build
+  starting). Cleared both; stream_day.sh now deletes work/stream/cut after assembling. Stale-transition cleanup:
+  remove t/a__b.mp4 when it is older than v/a.mp4 or v/b.mp4 (it would be rebuilt anyway).
