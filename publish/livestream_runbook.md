@@ -201,3 +201,8 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   24/7 broadcast unless live247.json's broadcast is complete/revoked (the script handles that).
 - Owner also wants: a 4-hour evergreen long-form TWICE A WEEK (cut from a finished 8-hour stream file) + the daily 3-min city
   long-form + 2 Shorts. Live VODs over 12 h are not kept by YouTube, so these 4-hour uploads are the evergreen videos.
+- 2026-11-29 15:10Z: Vancouver smooth rebuild FAILS: far_0_seam.png's earlier keying cut the misty mountains into lace
+  (floating outlined fragments). Tried: solid-below-ridge mask (good mountains, but loop join step), end-crop (short loop,
+  repeats ~2.6x per ride), eased ridge ends (bridges valleys with the painting's own pale clouds: visible outline). Needs a
+  hand-traced ridge mask on far_0.png (RGB is intact under the alpha). Out of streams until fixed; not scheduled for release.
+  Seoul: fixed (far_0_crop.png, nosearch), rebuild queued on server 2.
