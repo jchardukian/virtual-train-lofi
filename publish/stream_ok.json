@@ -40,9 +40,11 @@
   "prague",
   "reykjavik",
   "rio",
+  "salt_lake_city",
   "san_antonio",
   "san_diego",
   "san_francisco",
+  "savannah",
   "seattle"
  ],
  "_note2": "2026-11-27: cities whose opening painting ran off the top of the window are out until rebuilt without it (re-add after the in-motion check)."
