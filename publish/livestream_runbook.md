@@ -215,3 +215,8 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   vancouver pittsburgh amsterdam nashville nyc paris philadelphia phoenix_sedona portland_maine prague reykjavik rio salt_lake_city san_antonio san_diego san_francisco santorini savannah seattle seoul singapore sydney tokyo venice washington_dc  anchorage atlanta austin banff bangkok barcelona boston cairo cape_town charleston chicago detroit dubai edinburgh hallstatt hong_kong honolulu istanbul kansas_city kyoto lake_bled las_vegas lisbon london los_angeles marrakech mexico_city miami minneapolis new_orleans 
   The slot run moves what is left to the other server as usual. Buggy rides stay in streams until replaced (outlines are
   thin; removing 22 cities would gut the stream). Seattle's public video is the OLD renderer (no outline).
+- 2026-11-29 23:45Z: Mon 12am assembly FAILED because my disk cleanup (rm work/stream/cut/*) ran while it had just started
+  using those pieces. The new video-length guard caught it. Resumed at the assemble step only
+  (/usr/local/bin/stream_day_2026-11-30-0000_resume.sh). RULE: never clear work/stream/cut while an assemble is running
+  (check `pgrep -f "livestream_build.py assemble"`). City queues must wait for 'STREAM FILE READY' only (not ASSEMBLE
+  FAILED): q1f started city builds on the failure; replaced by lofi-build-q1g.
