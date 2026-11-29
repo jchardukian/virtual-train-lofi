@@ -169,3 +169,10 @@ Study: Lofi Girl, Chillhop Music, Lofi Records, College Music + train-window / r
 channels. Compare titles, thumbnails, stream format/length/chat, Shorts, upload cadence/times, playlists/channel page,
 branding (mascot/recognisable look), community features. Include our own numbers (merges with the Dec 6 review).
 Deliver a short ranked report (impact on views/subs, effort); owner decides branding/mascot/money items; apply the rest.
+- 2026-11-29 00:40Z: owner: "Should never have the same thumbnail twice in a row for all videos" (Sat 8am + 4pm streams both
+  got Detroit-at-night: the best-scoring frame always won). stream_thumbnail.make now picks from each planned city's own
+  ride file (v/<city>.mp4), skipping cities used in the last 6 stream thumbnails (archive control/pkg/thumb_history.json,
+  seeded with detroit). Sat 4pm thumbnail replaced with Honolulu. Daily long-forms/Shorts are a different city each day.
+- FOUND 2026-11-29: stream files have ~1.3% fewer video frames than the plan (Sat 4pm: 854,646 frames = 28,488 s of video
+  vs 28,845 s of audio; ~5 s lost per ride piece in the concat). So the video ends ~6 min before the music; investigate
+  pieces()/assemble and fix before relying on the city timeline.
