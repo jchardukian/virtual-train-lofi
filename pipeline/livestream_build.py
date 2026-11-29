@@ -317,16 +317,44 @@ def audio(day):
     print("audio", round(total / 60, 1), "min,", len(used), "songs")
 
 
+def exact_piece(path, a, b, kind):
+    """a video-only file holding exactly frames [a*FPS, b*FPS) of path; cached in work/stream/cut"""
+    path = pathlib.Path(path)
+    cut = WORK / "cut"
+    cut.mkdir(parents=True, exist_ok=True)
+    fa, fb = int(round(a * FPS)), int(round(b * FPS))
+    stamp = path.with_suffix(".sha")
+    ver = stamp.read_text().strip()[:10] if stamp.exists() else str(int(path.stat().st_mtime))
+    out = cut / f"{path.stem}.{fa}-{fb}.{ver}.mp4"
+    if out.exists() and out.stat().st_mtime >= path.stat().st_mtime:
+        return out
+    tmp = out.with_suffix(".tmp.mp4")
+    if kind == "trans" and fa == 0 and fb >= int(round(probe(path) * FPS)):
+        sh("ffmpeg", "-v", "error", "-y", "-i", str(path), "-map", "0:v", "-c", "copy", str(tmp))      # whole clip
+    else:
+        sh("ffmpeg", "-v", "error", "-y", "-i", str(path), "-an", "-vf", f"trim=start_frame={fa}:end_frame={fb},setpts=PTS-STARTPTS",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-g", str(2 * FPS), "-pix_fmt", "yuv420p", str(tmp))
+    n = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries",
+                            "stream=nb_read_packets", "-of", "csv=p=0", str(tmp)], capture_output=True, text=True).stdout.strip() or 0)
+    if n != fb - fa:
+        tmp.unlink(missing_ok=True)
+        sys.exit(f"exact piece {path.name} [{fa},{fb}) has {n} frames")
+    tmp.rename(out)
+    return out
+
+
 def assemble(day):
     d = WORK / day
     lst = d / "list.txt"
+    # 2026-11-29: cutting with the concat demuxer's inpoint/outpoint + concatdec_select dropped ~20 frames at every ride ->
+    # tunnel join (Sat 4pm: 28,488 s of video under 28,845 s of music, the picture froze for the last ~6 min). Each piece
+    # is now pre-cut to its exact frames (cached by city, frame range and ride version) and joined as whole files.
     with open(lst, "w") as f:
-        for path, a, b, _ in pieces(day):
-            f.write(f"file '{path}'\ninpoint {a:.4f}\noutpoint {b:.4f}\n")
+        for path, a, b, kind in pieces(day):
+            f.write(f"file '{exact_piece(path, a, b, kind)}'\n")
     out = d / "stream.mp4"
-    # re-encoding through the concat filter graph makes every cut frame-exact; steady bitrate for streaming
-    sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-segment_time_metadata", "1", "-i", str(lst), "-i", str(d / "audio.m4a"),
-       "-map", "0:v", "-map", "1:a", "-vf", f"select=concatdec_select,setpts=N/{FPS}/TB,fps={FPS}",
+    sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(d / "audio.m4a"),
+       "-map", "0:v", "-map", "1:a", "-vf", f"setpts=N/{FPS}/TB,fps={FPS}",
        "-c:v", "libx264", "-preset", "veryfast", "-b:v", "6000k", "-maxrate", "6800k", "-bufsize", "12000k",
        "-g", str(2 * FPS), "-keyint_min", str(2 * FPS), "-sc_threshold", "0", "-pix_fmt", "yuv420p", "-c:a", "copy",
        "-shortest", "-movflags", "+faststart", str(out))
@@ -342,7 +370,12 @@ def assemble(day):
     if gaps:
         out.rename(out.with_suffix(".SILENCE.mp4"))
         sys.exit(f"stream file has {len(gaps)} silent gap(s): {gaps[:3]}")
-    print("stream file", out, round(probe(out) / 3600, 2), "h, no silent gaps")
+    vdur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration",
+                                 "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip() or 0)
+    if vdur < probe(out) - 2:                      # the picture must last as long as the music
+        out.rename(out.with_suffix(".SHORTVIDEO.mp4"))
+        sys.exit(f"stream file video {vdur:.0f} s is shorter than its audio {probe(out.with_suffix('.SHORTVIDEO.mp4')):.0f} s")
+    print("stream file", out, round(probe(out) / 3600, 2), "h, no silent gaps, video", round(vdur), "s")
 
 
 def credits(day):

@@ -176,3 +176,8 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
 - FOUND 2026-11-29: stream files have ~1.3% fewer video frames than the plan (Sat 4pm: 854,646 frames = 28,488 s of video
   vs 28,845 s of audio; ~5 s lost per ride piece in the concat). So the video ends ~6 min before the music; investigate
   pieces()/assemble and fix before relying on the city timeline.
+- FIXED 2026-11-29 ~01:30Z: the video/audio gap came from the concat demuxer: cutting a ride with outpoint before a tunnel
+  clip dropped ~20 frames per join (with or without concatdec_select tricks). assemble() now pre-cuts every piece to its exact
+  frames (exact_piece, cached in work/stream/cut by city/frame range/ride version, ~60 MB each) and joins whole files; it
+  refuses a file whose video is >2 s shorter than its audio. Local test: 10,762 of 10,764 planned frames. Sun 12am file was
+  already assembling with the old code (its last ~6 min freeze); Sun 8am onward has the fix.
