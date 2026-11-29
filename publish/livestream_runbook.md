@@ -185,3 +185,19 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   cache took 8.4 GB and stale transitions (older than their rides) ~5 GB on server 1 (6.5 GB free with a city build
   starting). Cleared both; stream_day.sh now deletes work/stream/cut after assembling. Stale-transition cleanup:
   remove t/a__b.mp4 when it is older than v/a.mp4 or v/b.mp4 (it would be rebuilt anyway).
+
+## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
+- One public broadcast that never auto-stops + one reusable stream key (publish/live247.json). Both servers keep building
+  8-hour files in the same alternating slots (06:00/14:00/22:00Z) and push them into the SAME key in turn.
+- pipeline/livestream_broadcast.py <id> <start> now defaults to 24/7 mode: first call creates the broadcast; each slot
+  updates its description (that file's route + music credits) and thumbnail (thumbnail picker never repeats the last 6
+  cities) and writes broadcast.json with the ingestion URL (never printed). --separate = old one-broadcast-per-slot mode.
+- Handover: stream_day.sh connects 30 s before its slot and plays 28,785 s, so the previous server stops 15 s before the
+  next connects (two pushers on one key clash). Viewers see ~15 s of buffering; the broadcast stays live.
+- First 24/7 slot: Sun 4pm CT (2026-11-29T22:00Z, server 2). The Sun 4pm and Mon 12am files were started with the old
+  timing (connect 60 s early, play the whole file): a one-off timer on server 2 (lofi-handover-1600) stops the 4pm player
+  at 05:58:45Z; the Mon 12am one ends 13:59:01Z and the next (new timing) connects 13:59:30Z.
+- If a slot has no file, the broadcast shows "offline" for that slot but stays up: fix the build; never create a second
+  24/7 broadcast unless live247.json's broadcast is complete/revoked (the script handles that).
+- Owner also wants: a 4-hour evergreen long-form TWICE A WEEK (cut from a finished 8-hour stream file) + the daily 3-min city
+  long-form + 2 Shorts. Live VODs over 12 h are not kept by YouTube, so these 4-hour uploads are the evergreen videos.

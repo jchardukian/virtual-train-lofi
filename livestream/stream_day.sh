@@ -23,7 +23,12 @@ rm -f work/stream/cut/*.mp4                     # exact-cut pieces are only need
 echo "STREAM FILE READY"
 # wait for the key and the start time
 until [ -s /var/lib/lofitrain/rtmp_$DAY ]; do sleep 30; done
-T=$(( $(date -d "$START" +%s) - 60 )); while [ $(date +%s) -lt $T ]; do sleep 20; done
-echo "STREAMING $(date -u +%FT%TZ)"
-ffmpeg -v error -re -i work/stream/$DAY/stream.mp4 -c:v copy -c:a aac -ar 48000 -ac 2 -b:a 160k -f flv "$(cat /var/lib/lofitrain/rtmp_$DAY)"
+# owner 2026-11-29: one continuous 24/7 broadcast fed by both servers in turn on the same stream key. Two pushers on one
+# key would clash, so each slot connects 30 s before its start and stops 15 s before the next one connects: the
+# handover is ~15 s of buffering for viewers, the broadcast itself never ends.
+T=$(( $(date -d "$START" +%s) - 30 )); while [ $(date +%s) -lt $T ]; do sleep 1; done
+LEN=$(ffprobe -v error -show_entries format=duration -of csv=p=0 work/stream/$DAY/stream.mp4 | cut -d. -f1)
+PLAY=$(( 28800 - 15 < LEN ? 28800 - 15 : LEN ))   # ends 45 s before the next slot, which connects 30 s before it: 15 s gap
+echo "STREAMING $(date -u +%FT%TZ) for $PLAY s"
+ffmpeg -v error -re -t $PLAY -i work/stream/$DAY/stream.mp4 -c:v copy -c:a aac -ar 48000 -ac 2 -b:a 160k -f flv "$(cat /var/lib/lofitrain/rtmp_$DAY)"
 echo "STREAM ENDED $(date -u +%FT%TZ) exit $?"
