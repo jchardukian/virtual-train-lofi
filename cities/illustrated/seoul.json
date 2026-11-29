@@ -31,14 +31,15 @@
  },
  "backdrop": [
   {
-   "src": "work/cities_v3/seoul/sprites/far_0.png",
+   "src": "work/cities_v3/seoul/sprites/far_0_crop.png",
    "scale": 2.371,
    "tile": true,
    "speed": 25,
    "haze": 0.0,
    "base": 1070,
    "alpha": 1.0,
-   "feather_bottom": 0
+   "feather_bottom": 0,
+   "seam": "nosearch"
   }
  ],
  "sections": [
@@ -77,7 +78,8 @@
  "_notes": [
   "2026-11-24: removed close-up landmarks_1.png, landmarks_4.png: the same landmark is in the distant skyline, so it showed twice.",
   "2026-11-24: removed close-up bridges standing on the street with no water under them: landmarks_3.png (a Han River bridge with lights)",
-  "2026-11-27: opening painting removed (its top was cut off by the window: towers/spires/peaks ran off the visible area)."
+  "2026-11-27: opening painting removed (its top was cut off by the window: towers/spires/peaks ran off the visible area).",
+  "2026-11-29: the automatic end-trim (best_crop) cut the picture to its right half (Lotte Tower never showed) and the loop join left a lit building fragment floating on the ridge plus a step in the pale far range. far_0_crop.png = far_0 columns 76-1356 (ends chosen so the ridge lines up), seam nosearch."
  ],
  "single_layer": true,
  "street_speed": 25,
