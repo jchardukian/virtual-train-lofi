@@ -46,7 +46,7 @@ def live247(day, start):
             "snippet": {"title": TITLE_247, "description": desc, "scheduledStartTime": start_z},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
             "contentDetails": {"enableAutoStart": True, "enableAutoStop": False, "enableDvr": True, "recordFromStart": True,
-                               "latencyPreference": "normal", "enableEmbed": True}})
+                               "latencyPreference": "normal", "enableEmbed": False}})
         s = call("POST", f"{API}/youtube/v3/liveStreams?part=snippet,cdn,contentDetails", tok, {
             "snippet": {"title": "lofitrain 24/7"},
             "cdn": {"ingestionType": "rtmp", "resolution": "1080p", "frameRate": "30fps"},
