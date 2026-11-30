@@ -152,12 +152,12 @@
   "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
   "due_at": "2026-12-01T14:30:00-06:00",
   "status": "scheduled",
-  "media_sha256": "3883fa475fa1c8eb201e02605179bbfb16c045089ec19df6753edcaf8ffca187",
+  "media_sha256": "cc6f162a10c4bd05a018a4d98e2e5111e3b101fb1e6a01b904b7c71a3c7667c4",
   "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/5e78aea65a3636b52ef42cd6/amsterdam_short_1.mp4",
-  "links_to": "https://youtu.be/pB2EEKFF0YM",
+  "links_to": "https://youtu.be/r89TC1T8Cfg",
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
-  "note": "media replaced 2026-11-27T08:16:21Z with the rebuilt version"
+  "note": "media replaced 2026-11-30T19:13:59Z with the rebuilt version"
  },
  {
   "city": "amsterdam",
@@ -166,12 +166,12 @@
   "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
   "due_at": "2026-12-01T20:30:00-06:00",
   "status": "scheduled",
-  "media_sha256": "72ba019ed3f24ceba3dcf0debf313462da7029b2133fc83b4aa9a67613d6255b",
+  "media_sha256": "b3b95fccb7827c351dad801e8a5eb424a831aaf5149f799ec37f429746fe159f",
   "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/7c53e19f48e8d9f536ca2826/amsterdam_short_2.mp4",
-  "links_to": "https://youtu.be/pB2EEKFF0YM",
+  "links_to": "https://youtu.be/r89TC1T8Cfg",
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
-  "note": "media replaced 2026-11-27T08:16:21Z with the rebuilt version",
+  "note": "media replaced 2026-11-30T19:13:59Z with the rebuilt version",
   "title": "Train Window: Amsterdam 🌷 #lofi #amsterdam #shorts",
   "title_style": "experiment"
  },
@@ -800,7 +800,9 @@
   "preflight": "passed",
   "replaces": "z1sMc0NMmn0",
   "note": "moved to Dec 1; to be replaced once its art is fixed",
-  "built_sha256": "5247858cd57975d8fa84759f1cdb8f20c850d448785ee708eec6a126d5284fb9"
+  "built_sha256": "5247858cd57975d8fa84759f1cdb8f20c850d448785ee708eec6a126d5284fb9",
+  "replaced_by": "r89TC1T8Cfg",
+  "status": "deleted 2026-11-30T19:13:59Z: replaced by the rebuilt version"
  },
  {
   "city": "san_antonio",
@@ -929,5 +931,21 @@
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
   "built_sha256": "9eb3857f3cab73da526c23bea493c3f0aa4e439d98d55686f8d58b2a7b8438dc"
+ },
+ {
+  "city": "amsterdam",
+  "item": "long_form",
+  "route": "YouTube Data API (pipeline/release_city.py)",
+  "youtube_video_id": "r89TC1T8Cfg",
+  "url": "https://youtu.be/r89TC1T8Cfg",
+  "resolution": "3840x2160",
+  "privacy": "private until publishAt",
+  "publish_at": "2026-12-01T11:00:00-06:00",
+  "media_sha256": "e021e8127a6599ebe55ee5a6aee9f74032315889c073b85c73d2dc0c1b9f4491",
+  "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
+  "preflight": "passed",
+  "replaces": "pB2EEKFF0YM",
+  "note": "moved to Dec 1; to be replaced once its art is fixed",
+  "built_sha256": "266f80c2f328f09915e1562dde45475c701789aad0e839f304713741c58b65fc"
  }
 ]
