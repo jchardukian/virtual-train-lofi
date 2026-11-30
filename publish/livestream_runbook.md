@@ -220,3 +220,6 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   (/usr/local/bin/stream_day_2026-11-30-0000_resume.sh). RULE: never clear work/stream/cut while an assemble is running
   (check `pgrep -f "livestream_build.py assemble"`). City queues must wait for 'STREAM FILE READY' only (not ASSEMBLE
   FAILED): q1f started city builds on the failure; replaced by lofi-build-q1g.
+- 2026-11-30 01:50Z: an assembly peaks at ~31 GB (cut pieces ~9 GB + 22 GB file); the 25 GB wait was too low. stream_day.sh
+  now prunes work/stream/t to the plan's own transitions and waits for 33 GB. The Mon 8am build on server 2 was started with
+  the old copy: at the 05:25Z slot run, after the 4pm file is deleted, prune server 2's t/ to the 0800 plan's transitions.
