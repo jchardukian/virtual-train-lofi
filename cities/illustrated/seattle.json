@@ -5,11 +5,6 @@
  "season": "Seattle on a cozy rainy autumn afternoon, soft grey-blue clouds, gentle drizzle, glistening wet streets, deep evergreens and orange maples, warm window lights",
  "sky": "work/cities_v3/seattle/sky.png",
  "sky_top": 0.25,
- "opening": {
-  "src": "work/cities_v3/seattle/opening.png",
-  "hold": 6,
-  "fade": 3
- },
  "weather": "rain",
  "ground_src": {
   "colour": [
