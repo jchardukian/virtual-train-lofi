@@ -186,6 +186,14 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   starting). Cleared both; stream_day.sh now deletes work/stream/cut after assembling. Stale-transition cleanup:
   remove t/a__b.mp4 when it is older than v/a.mp4 or v/b.mp4 (it would be rebuilt anyway).
 
+## REBUILD QUEUES (2026-11-30 20:55Z; owner asked why cities are still building, wants them done sooner)
+- Server 1: lofi-build-q1h works the remaining smooth-renderer rebuilds from the start of the list.
+- Server 2: lofi-build-q2m works the same list from the END, starting once stream_2026-12-01-0000 is READY.
+  control/built/<c>.json makes each server skip what the other finished; they meet in the middle.
+- Slot runs: before starting a stream build on a server, stop that server's city build unit as usual (RAM). Requeue its
+  unfinished cities only if the other server's queue doesn't already cover them (q1h/q2m together cover the whole list).
+- Check each finished city in motion and swap scheduled releases (Dubai Dec 2, Detroit Dec 3, Austin Dec 4, Anchorage Dec 5).
+
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
 - One public broadcast that never auto-stops + one reusable stream key (publish/live247.json). Both servers keep building
   8-hour files in the same alternating slots (06:00/14:00/22:00Z) and push them into the SAME key in turn.
