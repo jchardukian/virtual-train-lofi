@@ -28,20 +28,36 @@ def frames(p, rs=2):
 
 
 def window_diff(f, a, b):
-    n = LEN * FPS
+    n = (LEN - 5) * FPS
     return float(np.abs(f[a:a + n] - f[b:b + n]).mean())
 
 
+def loop_period(f):
+    """seconds after which the scenery repeats (the ride loops its picture); None if no clear repeat"""
+    ref = f[10 * FPS:13 * FPS]
+    best, lag = None, None
+    for L in range(40 * FPS, min(len(f) - 13 * FPS, 170 * FPS)):
+        d = float(np.abs(f[10 * FPS + L:13 * FPS + L] - ref).mean())
+        if best is None or d < best:
+            best, lag = d, L
+    return lag / FPS if best is not None and best < 12 else None
+
+
 def pick(master, v1=2.0, v2=100.0, rs=2):
+    """owner 2026-11-28/30: the two Shorts must show different scenery. Rides loop every ~100 s, so a fixed 100 s start
+    can land on Short 1's view again (Austin, Amsterdam). Start Short 2 half a loop after Short 1."""
     f = frames(master, rs)
     dur = len(f) / FPS
-    a = int(v1 * FPS)
-    cands = [t for t in range(30, int(dur - LEN - 3)) if True]
-    scores = {t: window_diff(f, a, t * FPS) for t in cands}
+    P = loop_period(f)
+    if P:
+        for k in (0.5, 1.5):
+            t = v1 + P * k
+            if t + LEN < dur - 3:
+                return (round(t, 1), P, k)
+    a = int((v1 + 5) * FPS)
+    scores = {t: window_diff(f, a, t * FPS) for t in range(30, int(dur - LEN - 3))}
     best = max(scores, key=scores.get)
-    d_default = window_diff(f, a, int(v2 * FPS)) if v2 + LEN < dur else 0.0
-    # keep the default unless it is clearly closer to Short 1 than the best choice
-    return (v2, d_default, scores[best]) if d_default >= 0.85 * scores[best] else (float(best), d_default, scores[best])
+    return (float(best), 0.0, scores[best])
 
 
 def sha(p):
@@ -61,7 +77,7 @@ def remake(city):
         lb.fetch_master(city, m)
     rs = int((D / "RESOLUTION").read_text().split("x")[0]) // 1920 if (D / "RESOLUTION").exists() else 2
     v2, dd, db = pick(m, 2.0, 100.0, rs)
-    print(f"{city}: default Short 2 difference {dd:.1f}, best {db:.1f}; Short 2 starts at {v2:.0f} s", flush=True)
+    print(f"{city}: loop period {dd:.1f} s; Short 2 starts at {v2:.0f} s", flush=True)
     out = D / f"{city}_illustrated_vertical_2.mp4"
     (D / "SHORT2_START").write_text(f"{v2:.0f}\n")       # release_city.py credits the songs that play from here
     fx =(f"[0:v]crop={608 * rs}:{1080 * rs}:{656 * rs}:0,scale=1080:1920:flags=lanczos,fade=t=in:d=0.5,"
@@ -88,6 +104,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "--pick":
         v2, dd, db = pick(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]))
         print(f"{v2:.0f}")
-        print(f"short2 pick: default diff {dd:.1f}, best {db:.1f}", file=sys.stderr)
+        print(f"short2 pick: loop period {dd:.1f} s", file=sys.stderr)
     else:
         remake(sys.argv[1])
