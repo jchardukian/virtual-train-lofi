@@ -514,12 +514,12 @@
   "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
   "due_at": "2026-12-02T14:30:00-06:00",
   "status": "scheduled",
-  "media_sha256": "09775dbe1eced163b250882528753bc313470b597a7649baf4ce9b550e35ee01",
+  "media_sha256": "cc6480764d8804d0204f1aa5c102a4378b0f3d0c2f7b2418504c96fb4515deb0",
   "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/955ffc16aee47ef7913262ba/dubai_short_1.mp4",
-  "links_to": "https://youtu.be/5MonBqR4iYg",
+  "links_to": "https://youtu.be/q3JHedaFUmc",
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
-  "note": "media replaced 2026-11-27T14:10:44Z with the rebuilt version"
+  "note": "media replaced 2026-12-01T11:08:39Z with the rebuilt version"
  },
  {
   "city": "dubai",
@@ -528,12 +528,12 @@
   "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
   "due_at": "2026-12-02T20:30:00-06:00",
   "status": "scheduled",
-  "media_sha256": "af1a09b80b103dc2e9fc5817e705aab3f501471640c8f7b0cd01fb37b432e020",
+  "media_sha256": "468e7d498cd3123142a37a4fdd775b1875d38804299171d65e660deca9ac9a10",
   "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/84647ac1c30803d0d360e01d/dubai_short_2.mp4",
-  "links_to": "https://youtu.be/5MonBqR4iYg",
+  "links_to": "https://youtu.be/q3JHedaFUmc",
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
-  "note": "media replaced 2026-11-27T14:10:44Z with the rebuilt version"
+  "note": "media replaced 2026-12-01T11:08:39Z with the rebuilt version"
  },
  {
   "city": "detroit",
@@ -557,12 +557,12 @@
   "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
   "due_at": "2026-12-03T14:30:00-06:00",
   "status": "scheduled",
-  "media_sha256": "6a6e73d575a8f14da040d1006a789dcf53db6983384dad30c195b4af8badf957",
+  "media_sha256": "221437e42daf2fcd71d03049c24a04406425486e7d27c1eb288582e4fff62cc1",
   "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/b1a26a43d4a2205a31754d9c/detroit_short_1.mp4",
-  "links_to": "https://youtu.be/vtXcTJz1hJ4",
+  "links_to": "https://youtu.be/G9OheBSwofM",
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
-  "note": "media replaced 2026-11-27T21:20:43Z with the rebuilt version"
+  "note": "media replaced 2026-12-01T11:23:19Z with the rebuilt version"
  },
  {
   "city": "detroit",
@@ -571,12 +571,12 @@
   "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
   "due_at": "2026-12-03T20:30:00-06:00",
   "status": "scheduled",
-  "media_sha256": "d21d85af817b2e2ae79fa878f54b2d50fba3795274f33c1602bf39a263be01e0",
+  "media_sha256": "941193da34b289edada89665a395f6a4e3d246a8d87151c57e219bef26b8a44d",
   "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/4b204f49e000de0950e50557/detroit_short_2.mp4",
-  "links_to": "https://youtu.be/vtXcTJz1hJ4",
+  "links_to": "https://youtu.be/G9OheBSwofM",
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
-  "note": "media replaced 2026-11-27T21:20:43Z with the rebuilt version"
+  "note": "media replaced 2026-12-01T11:23:19Z with the rebuilt version"
  },
  {
   "city": "amsterdam",
@@ -832,7 +832,9 @@
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
   "built_sha256": "32ecc5222ecc919ba018981489df777573d12a632ea4778631cdc79a312d7448",
-  "replaces": "ulZKnseJQ_w"
+  "replaces": "ulZKnseJQ_w",
+  "replaced_by": "q3JHedaFUmc",
+  "status": "deleted 2026-12-01T11:08:39Z: replaced by the rebuilt version"
  },
  {
   "city": "detroit",
@@ -847,7 +849,9 @@
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
   "built_sha256": "97a9923c98bb21fa45325343405df49d23af0a201fa2f20dd2e50eb46dfb656e",
-  "replaces": "FbrcUcIK8ZQ"
+  "replaces": "FbrcUcIK8ZQ",
+  "replaced_by": "G9OheBSwofM",
+  "status": "deleted 2026-12-01T11:23:19Z: replaced by the rebuilt version"
  },
  {
   "city": "austin",
@@ -947,5 +951,35 @@
   "replaces": "pB2EEKFF0YM",
   "note": "moved to Dec 1; to be replaced once its art is fixed",
   "built_sha256": "266f80c2f328f09915e1562dde45475c701789aad0e839f304713741c58b65fc"
+ },
+ {
+  "city": "dubai",
+  "item": "long_form",
+  "route": "YouTube Data API (pipeline/release_city.py)",
+  "youtube_video_id": "q3JHedaFUmc",
+  "url": "https://youtu.be/q3JHedaFUmc",
+  "resolution": "3840x2160",
+  "privacy": "private until publishAt",
+  "publish_at": "2026-12-02T11:00:00-06:00",
+  "media_sha256": "3ec719efc325c219bf459a91a26fc278c79dd6aeb8666c372266d362c928b4f1",
+  "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
+  "preflight": "passed",
+  "built_sha256": "7ecd5e509d83102407e046e97b311069ca74815bf4492b24970dc9278ca01316",
+  "replaces": "5MonBqR4iYg"
+ },
+ {
+  "city": "detroit",
+  "item": "long_form",
+  "route": "YouTube Data API (pipeline/release_city.py)",
+  "youtube_video_id": "G9OheBSwofM",
+  "url": "https://youtu.be/G9OheBSwofM",
+  "resolution": "3840x2160",
+  "privacy": "private until publishAt",
+  "publish_at": "2026-12-03T11:00:00-06:00",
+  "media_sha256": "3ff88f797660d2188222bdc0bfc4996f358955fc76659560c6bce5a0cf233b5a",
+  "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
+  "preflight": "passed",
+  "built_sha256": "51f8657d36a48497f6055279017b4aeb1f972b7cb747222f52be1fc16746503c",
+  "replaces": "vtXcTJz1hJ4"
  }
 ]
