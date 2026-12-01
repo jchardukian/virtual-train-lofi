@@ -192,6 +192,8 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   control/built/<c>.json makes each server skip what the other finished; they meet in the middle.
 - Slot runs: before starting a stream build on a server, stop that server's city build unit as usual (RAM). Requeue its
   unfinished cities only if the other server's queue doesn't already cover them (q1h/q2m together cover the whole list).
+- 2026-12-01: Seattle and New Orleans openings cut off building tops: openings removed, rebuilt (q2s Seattle done+passed; q2t New
+  Orleans after q2m). OPEN: New Orleans loop join shows a vertical edge in the sunset glow (far_0_seam.png ~190 px in): fix before its next use.
 - Check each finished city in motion and swap scheduled releases (Dubai Dec 2, Detroit Dec 3, Austin Dec 4, Anchorage Dec 5).
 
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
