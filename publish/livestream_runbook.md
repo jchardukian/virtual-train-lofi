@@ -194,6 +194,8 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   unfinished cities only if the other server's queue doesn't already cover them (q1h/q2m together cover the whole list).
 - 2026-12-01: Seattle and New Orleans openings cut off building tops: openings removed, rebuilt (q2s Seattle done+passed; q2t New
   Orleans after q2m). OPEN: New Orleans loop join shows a vertical edge in the sunset glow (far_0_seam.png ~190 px in): fix before its next use.
+  OPEN: Los Angeles loop join (~90 s into the ride) shows a tone change/step in the mountains; soften in the same art pass.
+  Release cities (Dubai Dec 2, Detroit Dec 3, Austin Dec 4, Anchorage Dec 5) are first in q1j (server 1) and q2u (server 2).
 - Check each finished city in motion and swap scheduled releases (Dubai Dec 2, Detroit Dec 3, Austin Dec 4, Anchorage Dec 5).
 
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
