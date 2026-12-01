@@ -865,7 +865,9 @@
   "media_sha256": "f1bba9c86c3655d5f8654622ddecb1117aa9eb17bdfb9b97947fe77f07eb503d",
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
-  "built_sha256": "f1bba9c86c3655d5f8654622ddecb1117aa9eb17bdfb9b97947fe77f07eb503d"
+  "built_sha256": "f1bba9c86c3655d5f8654622ddecb1117aa9eb17bdfb9b97947fe77f07eb503d",
+  "replaced_by": "ONNLfZcMrG4",
+  "status": "deleted 2026-12-01T13:36:54Z: replaced by the rebuilt version"
  },
  {
   "city": "austin",
@@ -874,12 +876,13 @@
   "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
   "due_at": "2026-12-04T14:30:00-06:00",
   "status": "scheduled",
-  "media_sha256": "8d9d8cce72728e3ef9dde666752ce67e7b31cf9f0345933f627ff46618b93e2e",
+  "media_sha256": "7815b7153a5ad82a544d15d6d31d261340e7130aa26cbec3d40677c5a96321f5",
   "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/e5b9f9a5759aaa08779bd0a8/austin_short_1.mp4",
-  "links_to": "https://youtu.be/0I7s31N89cs",
+  "links_to": "https://youtu.be/ONNLfZcMrG4",
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
-  "built_sha256": "af9a5aaf38e24c605884855aa35401d3d5d8e2ce4ee4f5b21d8ea7f177540adf"
+  "built_sha256": "af9a5aaf38e24c605884855aa35401d3d5d8e2ce4ee4f5b21d8ea7f177540adf",
+  "note": "media replaced 2026-12-01T13:36:54Z with the rebuilt version"
  },
  {
   "city": "austin",
@@ -888,12 +891,13 @@
   "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
   "due_at": "2026-12-04T20:30:00-06:00",
   "status": "scheduled",
-  "media_sha256": "900c23cbcb0d7eb0cca3588fe4ff5f94d749b121ccdddac25d86ecb8828d73f0",
+  "media_sha256": "6cbbd69497e6b6538ec5ecb95c67ac533f49276819f83be0ed5b94f340575987",
   "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/57672ed93ace403644fda3bf/austin_short_2.mp4",
-  "links_to": "https://youtu.be/0I7s31N89cs",
+  "links_to": "https://youtu.be/ONNLfZcMrG4",
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
   "preflight": "passed",
-  "built_sha256": "53733aa1bd2dbac8795c46fcb792cff8ce8faf9b5f4fda9479e928343ad5e86b"
+  "built_sha256": "53733aa1bd2dbac8795c46fcb792cff8ce8faf9b5f4fda9479e928343ad5e86b",
+  "note": "media replaced 2026-12-01T13:36:54Z with the rebuilt version"
  },
  {
   "city": "anchorage",
@@ -981,5 +985,20 @@
   "preflight": "passed",
   "built_sha256": "51f8657d36a48497f6055279017b4aeb1f972b7cb747222f52be1fc16746503c",
   "replaces": "vtXcTJz1hJ4"
+ },
+ {
+  "city": "austin",
+  "item": "long_form",
+  "route": "YouTube Data API (pipeline/release_city.py)",
+  "youtube_video_id": "ONNLfZcMrG4",
+  "url": "https://youtu.be/ONNLfZcMrG4",
+  "resolution": "3840x2160",
+  "privacy": "private until publishAt",
+  "publish_at": "2026-12-04T11:00:00-06:00",
+  "media_sha256": "49dd326794588c98df89eef3697729b85e34c167b18864dfa9a4bbf9d5bf4e58",
+  "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'",
+  "preflight": "passed",
+  "built_sha256": "84f569bda2c4b3ba9ffafdb64a3ffef9d8a1dce8fc34edaad8f0f9e9af36dcdb",
+  "replaces": "0I7s31N89cs"
  }
 ]

@@ -19,5 +19,6 @@
   "train window"
  ],
  "publish_at": "2026-12-04T11:00:00-06:00",
- "expected_sha256": "84f569bda2c4b3ba9ffafdb64a3ffef9d8a1dce8fc34edaad8f0f9e9af36dcdb"
+ "expected_sha256": "49dd326794588c98df89eef3697729b85e34c167b18864dfa9a4bbf9d5bf4e58",
+ "built_sha256": "84f569bda2c4b3ba9ffafdb64a3ffef9d8a1dce8fc34edaad8f0f9e9af36dcdb"
 }
