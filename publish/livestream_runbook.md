@@ -201,6 +201,9 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   Release cities (Dubai Dec 2, Detroit Dec 3, Austin Dec 4, Anchorage Dec 5) are first in q1j (server 1) and q2u (server 2).
 - Check each finished city in motion and swap scheduled releases (Dubai Dec 2, Detroit Dec 3, Austin Dec 4, Anchorage Dec 5).
 
+- 2026-12-01: while a server streams AND builds a stream file, its lofi-agent can take 10-15 min to pick up a command.
+  Wait up to 20 min for out/<id>.log before treating it as a problem (check the broadcast health directly meanwhile).
+
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
 - One public broadcast that never auto-stops + one reusable stream key (publish/live247.json). Both servers keep building
   8-hour files in the same alternating slots (06:00/14:00/22:00Z) and push them into the SAME key in turn.
