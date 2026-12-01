@@ -19,5 +19,6 @@
   "winter"
  ],
  "publish_at": "2026-12-05T11:00:00-06:00",
- "expected_sha256": "92574d3bc0243ebdaf181826c78cd36883f9fe6fbf9f22ca4efe52850ae8bbd2"
+ "expected_sha256": "410c3fcc698adbf39ab59e06492b61d38f37a4020f1e15d7e2f3ae855a169eef",
+ "built_sha256": "92574d3bc0243ebdaf181826c78cd36883f9fe6fbf9f22ca4efe52850ae8bbd2"
 }
