@@ -216,6 +216,10 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   Every slot run: start lofi-guard-<id> (systemd-run --unit=lofi-guard-<id> /usr/local/bin/lofi-guard.sh <id> <start UTC>)
   instead of lofi-cleanup-<id>.
 
+- 2026-12-02 ~20:00Z: ALL CITIES DONE. Every city rebuilt with the smooth renderer and checked in motion; Tokyo,
+  New Orleans and Los Angeles art fixed (rebuilt q1m/q1n/q1o, checked). stream_ok = every final city.
+  Note: an archive fetch can fail verification once (transient download); retry before suspecting the upload.
+
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
 - One public broadcast that never auto-stops + one reusable stream key (publish/live247.json). Both servers keep building
   8-hour files in the same alternating slots (06:00/14:00/22:00Z) and push them into the SAME key in turn.
