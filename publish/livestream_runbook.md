@@ -204,6 +204,10 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
 - 2026-12-01: while a server streams AND builds a stream file, its lofi-agent can take 10-15 min to pick up a command.
   Wait up to 20 min for out/<id>.log before treating it as a problem (check the broadcast health directly meanwhile).
 
+- 2026-12-02: a 'scrub' PUT to cmd.json (after a key/test command) REPLACED a build command that was still waiting to
+  be picked up, so the 1600 build never started (caught and resent 06:10Z). Only scrub right after your own command's
+  log appears, and never while another of your commands for that server is pending.
+
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
 - One public broadcast that never auto-stops + one reusable stream key (publish/live247.json). Both servers keep building
   8-hour files in the same alternating slots (06:00/14:00/22:00Z) and push them into the SAME key in turn.
