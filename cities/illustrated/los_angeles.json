@@ -79,6 +79,7 @@
  "street_speed": 25,
  "ride_s": 180,
  "_notes": [
-  "2026-11-27: opening painting removed (its top was cut off by the window: towers/spires/peaks ran off the visible area)."
+  "2026-11-27: opening painting removed (its top was cut off by the window: towers/spires/peaks ran off the visible area).",
+  "2026-12-02: loop join showed a tone change in the mountains; far_0.png's first 160 columns (mountains/foothills only) are tone-shifted toward the end's colours, fading out, so the join is continuous. Previous version far_0_v1.png."
  ]
 }
