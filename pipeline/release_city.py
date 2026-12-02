@@ -91,7 +91,10 @@ def main():
 
     L = meta["long"]
     # titles: the owner's simple format (2026-11-24), e.g. "Chicago Chillhop 🚆" / "Chicago Chillhop 🚆 #lofi #chicago #shorts"
-    spec = next(x for f in sorted((ROOT / "cities/specs").glob("batch*.json")) for x in json.loads(f.read_text()) if x["id"] == city)
+    # cities added after the batch specs (Kyoto, NYC, ...) only have their illustrated config: use its "city" name
+    spec = next((x for f in sorted((ROOT / "cities/specs").glob("*.json")) for x in json.loads(f.read_text())
+                 if isinstance(x, dict) and x.get("id") == city), None) \
+        or {"name": json.loads((ROOT / f"cities/illustrated/{city}.json").read_text())["city"]}
     NAMES = {"washington_dc": "Washington DC", "portland_maine": "Portland Maine", "phoenix_sedona": "Sedona", "anchorage": "Anchorage"}
     name = meta.get("name") or NAMES.get(city) or spec["name"].split(",")[0].strip()
     tag = meta.get("hashtag") or "".join(ch for ch in name.lower() if ch.isalnum())

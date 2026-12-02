@@ -208,6 +208,14 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   be picked up, so the 1600 build never started (caught and resent 06:10Z). Only scrub right after your own command's
   log appears, and never while another of your commands for that server is pending.
 
+- 2026-12-02 OUTAGE 07:57-09:09Z (72 min): server 1's push for 2026-12-02-0000 died ("broken pipe" from YouTube while
+  the server was at 7/7 GB RAM building the next segment); STREAM ENDED, then the cleanup watcher deleted the file, so it
+  could not be resumed. Filled until 13:59Z with lofi-fill (the plan's rides, video copied, its music).
+  FIX: livestream/stream_guard.sh (/usr/local/bin/lofi-guard.sh on both servers) REPLACES lofi-cleanup-<id>: it restarts
+  the push from the current offset whenever it stops before the segment's end, and only deletes the file after the end.
+  Every slot run: start lofi-guard-<id> (systemd-run --unit=lofi-guard-<id> /usr/local/bin/lofi-guard.sh <id> <start UTC>)
+  instead of lofi-cleanup-<id>.
+
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
 - One public broadcast that never auto-stops + one reusable stream key (publish/live247.json). Both servers keep building
   8-hour files in the same alternating slots (06:00/14:00/22:00Z) and push them into the SAME key in turn.
