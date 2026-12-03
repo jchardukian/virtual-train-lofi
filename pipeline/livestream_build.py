@@ -174,13 +174,6 @@ def names():
     return nm
 
 
-# 2026-12-03 growth plan: YouTube requires AI-generated music to be disclosed (a label on the video); the owner's rule is never to
-# present the channel as AI. The stream therefore uses only the Purrple Cat (FreeLoFi, CC BY 4.0) library; the 15 extra
-# tracks stay on disk (EL_ALL) but are not scheduled.
-EL_ALL = EL_OK
-EL_OK = []
-
-
 def music_pool():
     pc = sorted((ROOT / "work/music_lib").glob("*.mp3"))
     el = [ROOT / f"work/music_el/{n}.mp3" for n in EL_OK]

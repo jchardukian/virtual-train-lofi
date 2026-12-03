@@ -242,8 +242,8 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
 Applied 2026-12-03:
 - Titles: "<Scene> 🚆 Lofi Train Window | Chill Beats to Study & Relax" (scene from the city config: "Snowy Evening in
   Prague"; meta "scene" overrides). All 16 released/scheduled long-forms retitled via the API. No "Chillhop" (a label).
-- Stream music: Purrple Cat (FreeLoFi CC BY) only; the 15 ElevenLabs tracks are no longer scheduled (YouTube requires an
-  AI-music disclosure label; the owner's rule is never to present the channel as AI). From the 2026-12-04-0800 build on.
+- Stream music: unchanged, Purrple Cat + the owner's 15 ElevenLabs songs (owner 2026-12-03: "I like those songs, leave them
+  in; you don't need the AI disclosure, I already figured that part out"). Do not raise AI disclosure again.
 - 4-hour evergreen: first one (13 winter/rain cities) building on server 2 as lofi-evergreen-winter-1 -> archive
   evergreen/evergreen-winter-1/ (parts + SHA256 + plan/music). Upload with chapters (city per ride) + winter title;
   then twice a week (Sun + Wed), themed (winter, rain, night/sleep 8-10 h edition next).
