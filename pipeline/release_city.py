@@ -20,6 +20,25 @@ DELIVERY = "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev"
 FOOTAGE = "Stylised illustrated artwork; not real footage."
 
 
+def scene(city, name, meta=None):
+    """'Snowy Evening in Prague', 'Rainy Night in Hong Kong', 'Autumn Afternoon in Chicago' from the city's config
+    (weather + the season/time words in its description); meta["scene"] overrides."""
+    if meta and meta.get("scene"):
+        return meta["scene"]
+    c = json.loads((ROOT / f"cities/illustrated/{city}.json").read_text())
+    w = (c.get("weather") or "").lower(); d = (c.get("season") or "").lower()
+    pre = "Snowy" if w == "snow" else "Rainy" if w == "rain" else ""
+    t = next((v for k, v in (("night", "Night"), ("evening", "Evening"), ("dusk", "Evening"), ("sunset", "Sunset"),
+                             ("dawn", "Sunrise"), ("sunrise", "Sunrise"), ("morning", "Morning"), ("afternoon", "Afternoon"),
+                             ("midday", "Day"), ("day", "Day")) if k in d), "Day")
+    if not pre:
+        pre = next((v for k, v in (("autumn", "Autumn"), ("winter", "Winter"), ("spring", "Spring"), ("summer", "Summer"))
+                    if k in d), "")
+    if not pre and t in ("Day", "Morning", "Afternoon"):
+        pre = "Sunny"
+    return f"{pre + ' ' if pre else ''}{t} in {name}"
+
+
 def credit(titles, note):
     t = " and ".join(f'"{x}"' for x in titles)
     return f"Music: {t} by Purrple Cat (purrplecat.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0/). {note}"
@@ -98,8 +117,11 @@ def main():
     NAMES = {"washington_dc": "Washington DC", "portland_maine": "Portland Maine", "phoenix_sedona": "Sedona", "anchorage": "Anchorage"}
     name = meta.get("name") or NAMES.get(city) or spec["name"].split(",")[0].strip()
     tag = meta.get("hashtag") or "".join(ch for ch in name.lower() if ch.isalnum())
-    L["title"] = f"{name} Chillhop 🚆"
-    meta["short_1"]["title"] = f"{name} Chillhop 🚆 #lofi #{tag} #shorts"
+    # owner 2026-12-03 (growth plan, owner: "fine with anything that grows the channel"): searchable titles built like the
+    # niche's winners: mood + city, then "Lofi Train Window" and the use. Drops "Chillhop" (a major label's name).
+    phrase = scene(city, name, meta)
+    L["title"] = f"{phrase} 🚆 Lofi Train Window | Chill Beats to Study & Relax"
+    meta["short_1"]["title"] = f"{phrase} 🚆 #lofi #{tag} #shorts"
     # owner 2026-11-25: Short 2 never repeats Short 1's title; it rotates simple lofi/train/window titles so we can see what works
     em = meta.get('emoji', '🌆')
     S2 = [f"{name} Lofi {em} #lofi #{tag} #shorts", f"Train Window: {name} {em} #lofi #{tag} #shorts",
