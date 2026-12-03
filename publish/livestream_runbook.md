@@ -220,6 +220,15 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   New Orleans and Los Angeles art fixed (rebuilt q1m/q1n/q1o, checked). stream_ok = every final city.
   Note: an archive fetch can fail verification once (transient download); retry before suspecting the upload.
 
+- 2026-12-03 STREAM REVIEW (owner asked): live 2026-12-02-1600 checked end to end. Visuals: 36 frames across 8 h all
+  single-layer, no cut-offs, cards consistent; route 51 cities x3-4, no repeats within 2 rides; 182 songs/95 tracks, no song
+  twice in a row; no clipping (max peak -1.6 dBFS); median -18 dBFS. FIXED in livestream_build.py (takes effect from the
+  next stream build, 2026-12-03-1600 at the 05:25Z slot): (1) songs varied by ~5-8 dB -> each song levelled to the same
+  gated RMS before mixing (tested: within 0.4 dB); (2) 'next stop' cards one style (city + state/country) incl. Anchorage
+  (was "Anchorage and the Alaska Railroad"), Hong Kong, Kyoto, Tokyo, Paris, Singapore (were blank), Sedona/Portland/NYC/
+  DC; old cards into those cities are rebuilt once (CARD_RENAMED); (3) credits use the official titles ("Siren's Song");
+  (4) description route says "Portland, Maine". Note: Vancouver's art is grey/overcast by design (looks flat next to the rest).
+
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
 - One public broadcast that never auto-stops + one reusable stream key (publish/live247.json). Both servers keep building
   8-hour files in the same alternating slots (06:00/14:00/22:00Z) and push them into the SAME key in turn.

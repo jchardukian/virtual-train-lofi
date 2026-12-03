@@ -287,7 +287,17 @@ def audio(day):
         # trim each song's silent/near-silent head and tail (fade-outs, dead air) so music never drops out
         env = np.sqrt(np.convolve((x ** 2).mean(1), np.ones(SR // 10) / (SR // 10), "same"))
         loud = np.where(env > 10 ** (-38 / 20))[0]
-        return x[loud[0]:loud[-1] + 1] if len(loud) else x[:0]
+        x = x[loud[0]:loud[-1] + 1] if len(loud) else x[:0]
+        # 2026-12-03 review: songs differed by up to ~8 dB (the one loudnorm runs over the whole 8-hour mix). Level each
+        # song to the same gated RMS before mixing, never letting a peak go above -0.5 dBFS.
+        if len(x):
+            e = env[loud[0]:loud[-1] + 1]
+            body = x[e > 10 ** (-40 / 20)]
+            rms = float(np.sqrt((body ** 2).mean())) if len(body) else 0.0
+            if rms > 0:
+                g = min(10 ** (-20 / 20) / rms, 0.944 / (float(np.abs(x).max()) + 1e-9), 4.0)
+                x *= max(g, 0.25)
+        return x
 
     def shape(x, at):
         """duck the music in the tunnels and add the rumble; at = sample index of x[0] in the stream"""
