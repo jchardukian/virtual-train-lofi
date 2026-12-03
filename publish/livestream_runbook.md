@@ -238,6 +238,21 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   resume push is also nice -15. Segments built before the fix get lofi-prio-<id> (renice the push when it starts) and
   lofi-deadline-<id> (pkill at the slot end). Slot runs: also check the push keeps up (position vs wall clock).
 
+## GROWTH PLAN (owner 2026-12-03: "fine with anything that grows the channel"; report: reports/Lofi Train POV growth plan.md)
+Applied 2026-12-03:
+- Titles: "<Scene> 🚆 Lofi Train Window | Chill Beats to Study & Relax" (scene from the city config: "Snowy Evening in
+  Prague"; meta "scene" overrides). All 16 released/scheduled long-forms retitled via the API. No "Chillhop" (a label).
+- Stream music: Purrple Cat (FreeLoFi CC BY) only; the 15 ElevenLabs tracks are no longer scheduled (YouTube requires an
+  AI-music disclosure label; the owner's rule is never to present the channel as AI). From the 2026-12-04-0800 build on.
+- 4-hour evergreen: first one (13 winter/rain cities) building on server 2 as lofi-evergreen-winter-1 -> archive
+  evergreen/evergreen-winter-1/ (parts + SHA256 + plan/music). Upload with chapters (city per ride) + winter title;
+  then twice a week (Sun + Wed), themed (winter, rain, night/sleep 8-10 h edition next).
+Next (operator): one Short a day from Dec 9 (short_1 only; keep short_2 files for TikTok/Reels later); playlists by
+theme (Winter, Rainy, Night, Sunset; Japan & Asia, Europe, USA); make each daily ride visibly distinct; train/rain sound
+bed under the music; 2027 seasonal calendar (Christmas content uploaded Oct-Nov).
+Needs the owner later (money/branding): commissioned/owned music, a recurring character/event, Spotify release, Discord,
+TikTok account in Buffer, second "night train / sleep" stream, fan funding.
+
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
 - One public broadcast that never auto-stops + one reusable stream key (publish/live247.json). Both servers keep building
   8-hour files in the same alternating slots (06:00/14:00/22:00Z) and push them into the SAME key in turn.
