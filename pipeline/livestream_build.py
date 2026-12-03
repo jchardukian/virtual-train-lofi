@@ -150,13 +150,21 @@ def prep(cities, src=None):
         print(c, "prepared", round(probe(out), 1), "s")
 
 
+CARD_RENAMED = {"washington_dc", "portland_maine", "phoenix_sedona", "nyc", "anchorage", "hong_kong", "kyoto", "tokyo", "paris",
+                "singapore"}
+CARD_RENAMED_AT = 1796265000          # 2026-12-03T02:30:00Z: transitions into these cities made before this are rebuilt
+
+
 def names():
     spec = {}
     for f in sorted((ROOT / "cities/specs").glob("*.json")):
         for x in json.loads(f.read_text()):
             spec[x["id"]] = x["name"]
-    fix = {"washington_dc": ("Washington DC", "USA"), "portland_maine": ("Portland", "Maine, USA"), "phoenix_sedona": ("Sedona", "Arizona, USA"),
-           "nyc": ("New York City", "USA")}
+    # 2026-12-03 review: one style for every 'next stop' card: city, then state (US) or country
+    fix = {"washington_dc": ("Washington DC", "District of Columbia"), "portland_maine": ("Portland", "Maine"),
+           "phoenix_sedona": ("Sedona", "Arizona"), "nyc": ("New York City", "New York"), "anchorage": ("Anchorage", "Alaska"),
+           "hong_kong": ("Hong Kong", "China"), "kyoto": ("Kyoto", "Japan"), "tokyo": ("Tokyo", "Japan"),
+           "paris": ("Paris", "France"), "singapore": ("Singapore", "Southeast Asia")}
     def nm(c):
         if c in fix:
             return fix[c]
@@ -221,7 +229,9 @@ def trans(day):
         out = WORK / "t" / f"{a}__{b}.mp4"
         out.parent.mkdir(parents=True, exist_ok=True)
         # reuse a transition only if it was made from the current rides (owner 2026-11-26: cities get rebuilt)
-        if out.exists() and out.stat().st_mtime > max((VID / f"{a}.mp4").stat().st_mtime, (VID / f"{b}.mp4").stat().st_mtime):
+        # cards whose text changed on 2026-12-03 are rebuilt once (the cache does not know the card text)
+        renamed = b in CARD_RENAMED and out.exists() and out.stat().st_mtime < CARD_RENAMED_AT
+        if not renamed and out.exists() and out.stat().st_mtime > max((VID / f"{a}.mp4").stat().st_mtime, (VID / f"{b}.mp4").stat().st_mtime):
             continue
         jobs[out] = (a, b)
 
@@ -384,10 +394,12 @@ def credits(day):
     p = json.loads((d / "plan.json").read_text())
     used = json.loads((d / "music_used.json").read_text())
     nm = names()
-    pc = sorted({pathlib.Path(u).stem.replace("_", " ") for u in used if "/music_lib/" in u})
+    key = lambda t: "".join(ch for ch in t.lower() if ch.isalnum())
+    official = {key(t["title"]): t["title"] for t in json.loads((ROOT / "data/music/purrplecat_manifest.json").read_text())["tracks"]}
+    pc = sorted({official.get(key(pathlib.Path(u).stem), pathlib.Path(u).stem.replace("_", " ")) for u in used if "/music_lib/" in u})
     limits = json.loads((ROOT / "publish/limits.json").read_text())
     uniq = list(dict.fromkeys(p["order"]))               # each city once, in the order it first appears
-    stops = ", ".join(nm(c)[0] for c in uniq)
+    stops = ", ".join("Portland, Maine" if c == "portland_maine" else nm(c)[0] for c in uniq)
     hours = round(sum(probe(VID / f"{c}.mp4") - 2 * FADE + T_IN + T_DARK for c in p["order"]) / 3600) \
         if all((VID / f"{c}.mp4").exists() for c in p["order"]) else round(p.get("minutes", 480) / 60)
     words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
