@@ -247,6 +247,8 @@ Applied 2026-12-03:
 - 4-hour evergreen: first one (13 winter/rain cities) building on server 2 as lofi-evergreen-winter-1 -> archive
   evergreen/evergreen-winter-1/ (parts + SHA256 + plan/music). Upload with chapters (city per ride) + winter title;
   then twice a week (Sun + Wed), themed (winter, rain, night/sleep 8-10 h edition next).
+- Theme playlists (publish/limits.json playlists: winter, rain, sunset, night) created 2026-12-03 with all 16 city videos;
+  add every new release to the matching ones (by its title scene word: Snowy/Winter, Rainy, Sunset/Sunrise, Night/Evening).
 Next (operator): one Short a day from Dec 9 (short_1 only; keep short_2 files for TikTok/Reels later); playlists by
 theme (Winter, Rainy, Night, Sunset; Japan & Asia, Europe, USA); make each daily ride visibly distinct; train/rain sound
 bed under the music; 2027 seasonal calendar (Christmas content uploaded Oct-Nov).

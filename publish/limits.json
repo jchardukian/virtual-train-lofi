@@ -209,5 +209,11 @@
   "description_line_note": "first line of every long-form description and Shorts caption",
   "end_screen": "owner adds in YouTube Studio (the API cannot set end screens): Subscribe + playlist 'Live Train Rides 🚆 24/7 Lofi' (PLbQ1U8WIvfRE); Studio 'Import from video' copies it to the next video",
   "streams_playlist": "PLbQ1U8WIvfRE"
+ },
+ "playlists": {
+  "winter": "PLG-55_pGmwsM",
+  "rain": "PLAEOELEVXlZk",
+  "sunset": "PLc52avRFZdOM",
+  "night": "PLNB3OGc_Le6w"
  }
 }
