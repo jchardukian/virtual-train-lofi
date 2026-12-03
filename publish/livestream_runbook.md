@@ -229,6 +229,15 @@ Deliver a short ranked report (impact on views/subs, effort); owner decides bran
   DC; old cards into those cities are rebuilt once (CARD_RENAMED); (3) credits use the official titles ("Siren's Song");
   (4) description route says "Portland, Maine". Note: Vancouver's art is grey/overcast by design (looks flat next to the rest).
 
+- 2026-12-03 01:00Z OWNER SAW SKIPS/GLITCHY SOUND on the live stream. The 8-h file was fine (checked frames around the
+  skip); the PUSH was starving: the streaming server was also building the next segment (load 7-10, RAM 6/7 GB), so the
+  -re push stalled and fell ~5 min behind real time -> viewers' players rebuffered and skipped. YouTube's API health
+  still said "good", so health checks alone cannot catch this.
+  FIX: stream_day.sh now builds at nice 19/ionice idle and pushes at nice -15/ionice best-effort 0, and the push stops at
+  the slot's wall-clock end (timeout) so a late push can never overlap the next server on the same key; the guard's
+  resume push is also nice -15. Segments built before the fix get lofi-prio-<id> (renice the push when it starts) and
+  lofi-deadline-<id> (pkill at the slot end). Slot runs: also check the push keeps up (position vs wall clock).
+
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
 - One public broadcast that never auto-stops + one reusable stream key (publish/live247.json). Both servers keep building
   8-hour files in the same alternating slots (06:00/14:00/22:00Z) and push them into the SAME key in turn.

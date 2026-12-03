@@ -5,6 +5,8 @@
 # after it creates the broadcast; holds the stream key, never logged). Logs to /var/lib/lofitrain/out/stream_<day>.log.
 set -uo pipefail
 DAY=$1; START=$2; R=/home/user/virtual-train-lofi; cd $R
+# 2026-12-03: the build shares the server with its live push: build at the lowest priority
+renice -n 19 $$ >/dev/null; ionice -c3 -p $$
 K=$(cat /etc/lofitrain/key); U=https://lofitrain-control.jchardukian.workers.dev/obj/control/pkg
 curl -sf -H "X-Key: $K" $U/stream.tgz | tar xzf - || { echo "no stream package"; exit 1; }
 CITIES=$(ls cities/illustrated/*.json | xargs -n1 basename | sed 's/.json//' | grep -vE '^(denver_v1|tokyo_v1|street_lines|alps|denver)$|\.two_layer$')
@@ -36,6 +38,10 @@ until [ -s /var/lib/lofitrain/rtmp_$DAY ]; do sleep 30; done
 T=$(( $(date -d "$START" +%s) - 30 )); while [ $(date +%s) -lt $T ]; do sleep 1; done
 LEN=$(ffprobe -v error -show_entries format=duration -of csv=p=0 work/stream/$DAY/stream.mp4 | cut -d. -f1)
 PLAY=$(( 28800 - 15 < LEN ? 28800 - 15 : LEN ))   # ends 45 s before the next slot, which connects 30 s before it: 15 s gap
+# 2026-12-03 (owner saw skips/glitches): the push must never starve, so it runs at top CPU/IO priority, and it stops at
+# the slot's wall-clock end even if it fell behind, so it can never overlap the next server's push on the same key.
+renice -n -15 $$ >/dev/null; ionice -c2 -n0 -p $$
+DEADLINE=$(( $(date -d "$START" +%s) + 28800 - 45 ))
 echo "STREAMING $(date -u +%FT%TZ) for $PLAY s"
-ffmpeg -v error -re -t $PLAY -i work/stream/$DAY/stream.mp4 -c:v copy -c:a aac -ar 48000 -ac 2 -b:a 160k -f flv "$(cat /var/lib/lofitrain/rtmp_$DAY)"
+timeout $(( DEADLINE - $(date +%s) )) ffmpeg -v error -re -t $PLAY -i work/stream/$DAY/stream.mp4 -c:v copy -c:a aac -ar 48000 -ac 2 -b:a 160k -f flv "$(cat /var/lib/lofitrain/rtmp_$DAY)"
 echo "STREAM ENDED $(date -u +%FT%TZ) exit $?"

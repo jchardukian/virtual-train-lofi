@@ -20,7 +20,7 @@ while [ $(date +%s) -lt $(( END - 90 )) ]; do
   OFF=$(( NOW - S + 30 )); [ $OFF -lt 0 ] && OFF=0
   [ -s "$KEYF" ] && [ -s "$F" ] || { echo "cannot resume: key or file missing $(date -u +%T)" >> $G; break; }
   echo "RESUMED $(date -u +%FT%TZ) at offset $OFF s for $(( END - NOW )) s" >> $G
-  ffmpeg -v error -re -ss $OFF -t $(( END - NOW )) -i $F -c:v copy -c:a aac -ar 48000 -ac 2 -b:a 160k -f flv "$(cat $KEYF)" 2>> $G
+  nice -n -15 ionice -c2 -n0 ffmpeg -v error -re -ss $OFF -t $(( END - NOW )) -i $F -c:v copy -c:a aac -ar 48000 -ac 2 -b:a 160k -f flv "$(cat $KEYF)" 2>> $G
   echo "resume push ended $(date -u +%T) exit $?" >> $G
 done
 until [ $(date +%s) -ge $END ] && ! pgrep -f "work/stream/$ID/stream.mp4" > /dev/null; do sleep 30; done
