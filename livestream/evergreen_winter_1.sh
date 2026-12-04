@@ -1,8 +1,9 @@
+systemctl stop lofi-evergreen-winter-1; sleep 3; rm -f /home/user/virtual-train-lofi/work/stream/evergreen-winter-1/stream.mp4
 cat > /usr/local/bin/lofi-evergreen-winter-1.sh <<'EOS'
 #!/bin/bash
 # first 4-hour evergreen video (growth plan 2026-12-03): winter/rain cities only; lowest priority; never touches the live push
 renice -n 19 $$ >/dev/null; ionice -c3 -p $$
-while [ ! -s /home/user/virtual-train-lofi/work/stream/2026-12-04-0800/stream.mp4 ]; do sleep 300; done
+sleep 120; while systemctl is-active -q lofi-guard-2026-12-04-0800; do sleep 300; done   # disk: start once the 0800 file is deleted (22:00Z)
 ID=evergreen-winter-1; R=/home/user/virtual-train-lofi; cd $R; KEY=$(cat /etc/lofitrain/key); U=https://lofitrain-control.jchardukian.workers.dev/obj
 curl -sf -H "X-Key: $KEY" -A curl/8.5.0 $U/control/pkg/stream.tgz | tar xzf -
 C="prague nyc detroit seoul hallstatt minneapolis philadelphia reykjavik anchorage banff london san_antonio venice"
