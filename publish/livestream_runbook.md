@@ -292,3 +292,12 @@ TikTok account in Buffer, second "night train / sleep" stream, fan funding.
 - 2026-11-30 01:50Z: an assembly peaks at ~31 GB (cut pieces ~9 GB + 22 GB file); the 25 GB wait was too low. stream_day.sh
   now prunes work/stream/t to the plan's own transitions and waits for 33 GB. The Mon 8am build on server 2 was started with
   the old copy: at the 05:25Z slot run, after the 4pm file is deleted, prune server 2's t/ to the 0800 plan's transitions.
+
+## Evergreen upload lesson (2026-12-04)
+evergreen-winter-1 built fine, but its upload `split` copied the 11 GB file into /tmp, filled server 2's disk, and
+truncated the last part. The script counted only curl failures, so it deleted the source anyway, leaving an empty
+SHA256. Fix (livestream/evergreen_winter_1.sh): upload each 90 MiB range straight from the file with dd|curl
+(part000…), retry each part up to 5 times, write SHA256 first-class, and delete the source only if every part and the
+hash were uploaded. The rebuild waits for the 2026-12-04-0800 segment file so the live builds keep priority.
+Pace-check note: measure the push ffmpeg itself (pgrep -x ffmpeg + cmdline match), never the `timeout` wrapper;
+a 60 s sample can read ~0.9x on low-bitrate stretches, so confirm with a 2–3 min sample before acting.
