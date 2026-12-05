@@ -1136,5 +1136,43 @@
   "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/19a0193bac3a85bf77b09ffb/prague_short_2.mp4",
   "links_to": "https://youtu.be/4Ujh7io5Ltc",
   "authorised": "owner, in the agent session: 'You can schedule cities when they're done. I want 1 city per day (one long form and two shorts)'"
+ },
+ {
+  "city": "hallstatt",
+  "item": "long_form",
+  "url": "https://youtu.be/XFGKwdenNto",
+  "publish_at": "2026-12-09T11:00:00-06:00",
+  "media_sha256": "f1ae22cefc4130a66cd179a1b82b0312730395744c5785c338e2d5776673fca5",
+  "youtube_video_id": "XFGKwdenNto",
+  "route": "YouTube Data API (pipeline/release_city.py)",
+  "resolution": "3840x2160",
+  "privacy": "private until publishAt",
+  "preflight": "passed",
+  "authorised": "owner 2026-12-03 growth plan: 'I'm fine with anything that's going to grow this channel' (one Short a day from Dec 9)",
+  "playlists": [
+   "winter"
+  ]
+ },
+ {
+  "city": "hallstatt",
+  "item": "short_1",
+  "title": "Snowy Morning in Hallstatt 🚆 #lofi #hallstatt #shorts",
+  "due_at": "2026-12-09T14:30:00-06:00",
+  "buffer_post_id": "6b140d0f2a341611cd5b70d6",
+  "media_sha256": "aab1cd2ace3d6a981807afa37ae6bf5a52718eba0ab8fa34e4be0387324e4656",
+  "built_sha256": "0fee176ecec7b2e3c31a3f1ac503bb995e9efaf9d04f97ce16c1e083d6d70965",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/fc8576baeaa8cc21e1f9bee5/hallstatt_short_1.mp4",
+  "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
+  "status": "scheduled",
+  "links_to": "https://youtu.be/XFGKwdenNto",
+  "authorised": "owner 2026-12-03 growth plan: 'I'm fine with anything that's going to grow this channel' (one Short a day from Dec 9)"
+ },
+ {
+  "city": "hallstatt",
+  "item": "short_2",
+  "status": "not_posted",
+  "note": "growth plan: one Short a day from Dec 9; file kept for TikTok/Reels",
+  "built_sha256": "e6ac707e99c9d8c2e837c677c84b057b7ef0e2779d14244b660306a9b9d3129f",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/40280cd51e548310d65ab6b1/hallstatt_short_2.mp4"
  }
 ]
