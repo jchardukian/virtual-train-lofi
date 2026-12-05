@@ -255,6 +255,11 @@ bed under the music; 2027 seasonal calendar (Christmas content uploaded Oct-Nov)
 Needs the owner later (money/branding): commissioned/owned music, a recurring character/event, Spotify release, Discord,
 TikTok account in Buffer, second "night train / sleep" stream, fan funding.
 
+## OWNER NOTIFICATIONS (2026-12-05)
+Owner: "I don't want anymore notifications at all for the 4 hour check unless it's important or info I need to know."
+Scheduled checks and slot runs end with NO text. Only message the owner for a problem that could not be fixed
+(stream off-air, a slot or release will be missed) or a decision only they can make. Routine fixes are not reported.
+
 ## 24/7 CONTINUOUS STREAM (owner 2026-11-29 ~14:20Z: "Let's do the 24/7 continuous stream")
 - One public broadcast that never auto-stops + one reusable stream key (publish/live247.json). Both servers keep building
   8-hour files in the same alternating slots (06:00/14:00/22:00Z) and push them into the SAME key in turn.
