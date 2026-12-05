@@ -301,3 +301,9 @@ SHA256. Fix (livestream/evergreen_winter_1.sh): upload each 90 MiB range straigh
 hash were uploaded. The rebuild waits for the 2026-12-04-0800 segment file so the live builds keep priority.
 Pace-check note: measure the push ffmpeg itself (pgrep -x ffmpeg + cmdline match), never the `timeout` wrapper;
 a 60 s sample can read ~0.9x on low-bitrate stretches, so confirm with a 2–3 min sample before acting.
+
+## Evergreen disk window (2026-12-05)
+Each server peaks at baseline (~28 GB) + the segment it is streaming (22 GB) + the next segment's assembly (22 GB);
+a 4-hour evergreen (11 GB file + ~4 GB cut files + its transitions) does NOT fit beside both. Run an evergreen build
+only on a server right after its streaming segment's file is deleted (guard done), finishing before that server's
+next assembly (~7 h later). Prune work/stream/t transitions not used by the pending plan when disk runs short.
