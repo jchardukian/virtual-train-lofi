@@ -312,3 +312,6 @@ Each server peaks at baseline (~28 GB) + the segment it is streaming (22 GB) + t
 a 4-hour evergreen (11 GB file + ~4 GB cut files + its transitions) does NOT fit beside both. Run an evergreen build
 only on a server right after its streaming segment's file is deleted (guard done), finishing before that server's
 next assembly (~7 h later). Prune work/stream/t transitions not used by the pending plan when disk runs short.
+Lesson 2026-12-05: never prune work/stream/t while a build (stream or evergreen) is between its trans and assemble
+steps — trans skips transitions that already exist, so deleting them afterwards breaks audio/assemble
+("could not convert string to float"). Prune only right before starting a new build, by age (>24 h).
