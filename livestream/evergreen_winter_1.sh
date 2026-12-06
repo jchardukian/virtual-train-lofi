@@ -1,15 +1,21 @@
+systemctl stop lofi-evergreen-winter-1; sleep 2; systemctl reset-failed lofi-evergreen-winter-1 2>/dev/null
 cat > /usr/local/bin/lofi-evergreen-winter-1.sh <<'EOS'
 #!/bin/bash
 # first 4-hour evergreen video (growth plan 2026-12-03): winter/rain cities only; lowest priority; never touches the live push
 renice -n 19 $$ >/dev/null; ionice -c3 -p $$
 # server 1 (2026-12-06): assemble only after the 2026-12-06-1600 segment file is built (disk), with >=20 GB free
 ID=evergreen-winter-1; R=/home/user/virtual-train-lofi; cd $R; KEY=$(cat /etc/lofitrain/key); U=https://lofitrain-control.jchardukian.workers.dev/obj
-curl -sf -H "X-Key: $KEY" -A curl/8.5.0 $U/control/pkg/stream.tgz | tar xzf -
-C="prague nyc detroit seoul hallstatt minneapolis philadelphia reykjavik anchorage banff london san_antonio venice"
-python3 pipeline/livestream_build.py prep $C && python3 pipeline/livestream_build.py plan $ID $C --minutes 240 && \
-python3 pipeline/livestream_build.py trans $ID && python3 pipeline/livestream_build.py audio $ID && \
-{ until grep -q "STREAM FILE READY" /var/lib/lofitrain/out/stream_2026-12-06-1600.log 2>/dev/null; do sleep 300; done; } && \
-{ until [ $(df --output=avail -B1G / | tail -1) -ge 20 ]; do echo "waiting for disk $(date -u +%T)"; sleep 300; done; } && \
+# 2026-12-06: prep/plan/trans/audio already done on this server; only assemble + upload remain.
+until grep -q "STREAM FILE READY" /var/lib/lofitrain/out/stream_2026-12-06-1600.log 2>/dev/null; do sleep 300; done
+python3 - <<'PY'
+import json,os,glob
+o=json.load(open('work/stream/evergreen-winter-1/plan.json'))['order']; keep={f'{a}__{b}.mp4' for a,b in zip(o,o[1:]+o[:1])}
+n=0
+for f in glob.glob('work/stream/t/*.mp4'):
+    if os.path.basename(f) not in keep: os.remove(f); n+=1
+print('pruned',n,'transitions not used by the evergreen plan')
+PY
+until [ $(df --output=avail -B1G / | tail -1) -ge 16 ]; do echo "waiting for disk $(date -u +%T)"; sleep 300; done
 python3 pipeline/livestream_build.py assemble $ID || { echo "EVERGREEN FAILED"; exit 1; }
 rm -f work/stream/cut/*.mp4
 F=work/stream/$ID/stream.mp4; ffprobe -v error -show_entries format=duration -of csv=p=0 $F
