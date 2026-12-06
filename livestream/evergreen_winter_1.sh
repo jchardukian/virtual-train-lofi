@@ -5,16 +5,10 @@ cat > /usr/local/bin/lofi-evergreen-winter-1.sh <<'EOS'
 renice -n 19 $$ >/dev/null; ionice -c3 -p $$
 # server 1 (2026-12-06): assemble only after the 2026-12-06-1600 segment file is built (disk), with >=20 GB free
 ID=evergreen-winter-1; R=/home/user/virtual-train-lofi; cd $R; KEY=$(cat /etc/lofitrain/key); U=https://lofitrain-control.jchardukian.workers.dev/obj
-# 2026-12-06: prep/plan/trans/audio already done on this server; only assemble + upload remain.
+# 2026-12-06: prep/plan/audio already done on this server; trans + assemble + upload remain. Never prune t/ here.
 until grep -q "STREAM FILE READY" /var/lib/lofitrain/out/stream_2026-12-06-1600.log 2>/dev/null; do sleep 300; done
-python3 - <<'PY'
-import json,os,glob
-o=json.load(open('work/stream/evergreen-winter-1/plan.json'))['order']; keep={f'{a}__{b}.mp4' for a,b in zip(o,o[1:]+o[:1])}
-n=0
-for f in glob.glob('work/stream/t/*.mp4'):
-    if os.path.basename(f) not in keep: os.remove(f); n+=1
-print('pruned',n,'transitions not used by the evergreen plan')
-PY
+# 2026-12-06 18:50Z: the earlier prune left work/stream/t empty; rebuild this plan's transitions (cached ones are reused)
+python3 pipeline/livestream_build.py trans $ID || { echo "EVERGREEN TRANS FAILED"; exit 1; }
 until [ $(df --output=avail -B1G / | tail -1) -ge 16 ]; do echo "waiting for disk $(date -u +%T)"; sleep 300; done
 python3 pipeline/livestream_build.py assemble $ID || { echo "EVERGREEN FAILED"; exit 1; }
 rm -f work/stream/cut/*.mp4
