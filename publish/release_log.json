@@ -1174,5 +1174,44 @@
   "note": "growth plan: one Short a day from Dec 9; file kept for TikTok/Reels",
   "built_sha256": "e6ac707e99c9d8c2e837c677c84b057b7ef0e2779d14244b660306a9b9d3129f",
   "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/40280cd51e548310d65ab6b1/hallstatt_short_2.mp4"
+ },
+ {
+  "city": "banff",
+  "item": "long_form",
+  "route": "YouTube Data API (pipeline/release_city.py)",
+  "youtube_video_id": "JwHZZYBTEW0",
+  "url": "https://youtu.be/JwHZZYBTEW0",
+  "resolution": "3840x2160",
+  "privacy": "private until publishAt",
+  "publish_at": "2026-12-10T11:00:00-06:00",
+  "media_sha256": "d0a680bc38d9122405914209195dff8c35d79bd514e0d93e8dcd6a5551f5e6f0",
+  "authorised": "owner 2026-12-03 growth plan: 'I'm fine with anything that's going to grow this channel' (one Short a day from Dec 9)",
+  "preflight": "passed",
+  "playlists": [
+   "winter",
+   "sunset"
+  ]
+ },
+ {
+  "city": "banff",
+  "item": "short_1",
+  "title": "Snowy Sunrise in Banff 🚆 #lofi #banff #shorts",
+  "buffer_post_id": "6b1554e11c202fc1dc868db8",
+  "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
+  "due_at": "2026-12-10T14:30:00-06:00",
+  "status": "scheduled",
+  "media_sha256": "60fa7d4faba5722c94e773b0c6878f2005cf9cad4b2ad2768c810bb0ad796ea6",
+  "built_sha256": "917c1d87d21e737020e3e1d5d481c4f53e815b784220b8183d76489b655fb9d8",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/04418f8db8d2756116141d7b/banff_short_1.mp4",
+  "links_to": "https://youtu.be/JwHZZYBTEW0",
+  "authorised": "owner 2026-12-03 growth plan: 'I'm fine with anything that's going to grow this channel' (one Short a day from Dec 9)"
+ },
+ {
+  "city": "banff",
+  "item": "short_2",
+  "status": "not_posted",
+  "note": "growth plan: one Short a day from Dec 9; file kept for TikTok/Reels",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/4e20c4d0b0c1c307ea2697a9/banff_short_2.mp4",
+  "built_sha256": "b580d1dc5eb411e0aadd0f121162356083b08a1d44f46cad62964748a1d25ae6"
  }
 ]
