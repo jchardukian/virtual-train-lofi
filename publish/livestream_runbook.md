@@ -315,3 +315,13 @@ next assembly (~7 h later). Prune work/stream/t transitions not used by the pend
 Lesson 2026-12-05: never prune work/stream/t while a build (stream or evergreen) is between its trans and assemble
 steps — trans skips transitions that already exist, so deleting them afterwards breaks audio/assemble
 ("could not convert string to float"). Prune only right before starting a new build, by age (>24 h).
+
+## REACH FOCUS (owner 2026-12-06)
+"Wait on the next 50 cities. Fine dropping the 3 min daily videos. Focus on getting out to more viewers."
+- From Dec 11: no daily long-form. Each day = one already-built, unreleased city as two Shorts (14:30 and 20:30 CT),
+  both linking to the 24/7 stream: `python3 pipeline/release_city.py <city> <date> --shorts-only` (fetches the
+  verticals from lofitrain-archive), check the vertical contact sheets in motion, create both Buffer posts, log them.
+- Log each city before running the next one: the Short 2 title rotation counts logged cities.
+- Short 2 titles rotate "by Train" / "Window Seat" / "Ride Through" / "Train Window" ("Lofi Train to" and plain "Lofi" dropped: 5-14 views).
+- 38 built cities are unreleased (archive) = runway to mid-January with no new builds. Winter/snow cities first in December.
+- Data 2026-12-06: Shorts 30-230 views each; 3-min long-forms 0-14; 8-hour uploads 0-6. Only Shorts reach people.

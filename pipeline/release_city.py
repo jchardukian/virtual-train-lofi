@@ -2,7 +2,10 @@
 """Prepare one finished city for release: upload the 4K long-form to YouTube (private, scheduled) and put its
 two Shorts in the delivery bucket, then print what the Shorts posts need (titles, descriptions, links, times).
 
-  python3 pipeline/release_city.py <city> <YYYY-MM-DD>
+  python3 pipeline/release_city.py <city> <YYYY-MM-DD> [--shorts-only]
+
+--shorts-only (owner 2026-12-06, reach focus: "I'm fine dropping the 3 min daily videos"): no long-form upload. The two
+Shorts are fetched from the private archive and link to the 24/7 live stream instead of a 3-minute video.
 
 Reads publish/meta/<city>.json: {"long": {"summary", "tags", "hashtags"}, "short_1": {"summary", "hashtags"},
 "short_2": {...}, optional "name" (display name, default from the spec), "hashtag", "emoji" (Short 2's emoji)}.
@@ -90,25 +93,42 @@ def upload_long(city, D, mp):
     return up
 
 
+STREAM = "https://youtu.be/NemBUBJWEZc"      # the one continuous 24/7 broadcast (publish/live247.json)
+
+
+def fetch_shorts(city, D):
+    """SHA256SUMS, SHORT2_START and both verticals from lofitrain-archive (local copies go stale after rebuilds)"""
+    D.mkdir(parents=True, exist_ok=True)
+    for n in ("SHA256SUMS", "SHORT2_START", f"{city}_illustrated_vertical_1.mp4", f"{city}_illustrated_vertical_2.mp4"):
+        acct = json.load(urllib.request.urlopen(urllib.request.Request("https://api.cloudflare.com/client/v4/accounts",
+                         headers={"Authorization": "Bearer dummy"}), timeout=60))["result"][0]["id"]
+        r = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acct}/r2/buckets/lofitrain-archive/objects/{city}/{n}",
+                                   headers={"Authorization": "Bearer dummy"})
+        (D / n).write_bytes(urllib.request.urlopen(r, timeout=600).read())
+
+
 def main():
     city, day = sys.argv[1], datetime.date.fromisoformat(sys.argv[2])
+    shorts_only = "--shorts-only" in sys.argv[3:]
     limits = json.loads((ROOT / "publish/limits.json").read_text())
     meta = json.loads((ROOT / f"publish/meta/{city}.json").read_text())
     music = json.loads((ROOT / "data/music/used.json").read_text())[city]["titles"]
     D = ROOT / f"output/cities/{city}/illustrated"
+    if shorts_only:
+        fetch_shorts(city, D)
     sums = {pathlib.Path(l.split()[1]).name: l.split()[0] for l in (D / "SHA256SUMS").read_text().splitlines()}
     at = lambda h, m: datetime.datetime(day.year, day.month, day.day, h, m, tzinfo=TZ)
     t_long, t_s1, t_s2 = at(11, 0), at(14, 30), at(20, 30)
-    if t_long <= datetime.datetime.now(TZ) + datetime.timedelta(hours=1):
+    if (t_s1 if shorts_only else t_long) <= datetime.datetime.now(TZ) + datetime.timedelta(hours=1):
         sys.exit("release day is too soon")
     log = json.loads((ROOT / "publish/release_log.json").read_text())
     if any(e["city"] == city for e in log) and not (D / "RELEASE_STATE.json").exists():
         sys.exit(f"{city} already has release log entries; refusing to release twice")
-    taken = {e.get("publish_at", e.get("due_at", ""))[:10] for e in log if e.get("item") == "long_form"}
+    taken = {e.get("publish_at", e.get("due_at", ""))[:10] for e in log if e.get("item") in ("long_form", "short_1")}
     if day.isoformat() in taken:
-        sys.exit(f"{day} already has a long-form")
+        sys.exit(f"{day} already has a city")
 
-    L = meta["long"]
+    L = meta.get("long") or {"summary": "", "tags": [], "hashtags": ""}
     # titles: the owner's simple format (2026-11-24), e.g. "Chicago Chillhop 🚆" / "Chicago Chillhop 🚆 #lofi #chicago #shorts"
     # cities added after the batch specs (Kyoto, NYC, ...) only have their illustrated config: use its "city" name
     spec = next((x for f in sorted((ROOT / "cities/specs").glob("*.json")) for x in json.loads(f.read_text())
@@ -124,25 +144,28 @@ def main():
     meta["short_1"]["title"] = f"{phrase} 🚆 #lofi #{tag} #shorts"
     # owner 2026-11-25: Short 2 never repeats Short 1's title; it rotates simple lofi/train/window titles so we can see what works
     em = meta.get('emoji', '🌆')
-    S2 = [f"{name} Lofi {em} #lofi #{tag} #shorts", f"Train Window: {name} {em} #lofi #{tag} #shorts",
-          f"Lofi Train to {name} {em} #lofi #{tag} #shorts", f"{name} Window Seat {em} #lofi #{tag} #shorts",
-          f"{name} by Train 🚆 #lofi #{tag} #shorts", f"Lofi Ride Through {name} {em} #lofi #{tag} #shorts"]
-    n_rel = len({e["city"] for e in log if e.get("item") == "long_form"})
+    # 2026-12-06 views to date: "by Train" 68-230, "Window Seat" 3-174, "Ride Through" 56-125, "Train Window" 108,
+    # "Lofi" 82, "Lofi Train to" 5-14: the weakest two are dropped
+    S2 = [f"{name} by Train 🚆 #lofi #{tag} #shorts", f"{name} Window Seat {em} #lofi #{tag} #shorts",
+          f"Lofi Ride Through {name} {em} #lofi #{tag} #shorts", f"Train Window: {name} {em} #lofi #{tag} #shorts"]
+    n_rel = len({e["city"] for e in log if e.get("item") == "short_1"})
     meta["short_2"]["title"] = meta["short_2"].get("title_override") or S2[n_rel % len(S2)]
     long_meta = {"title": L["title"], "tags": L["tags"], "publish_at": t_long.isoformat(),
-                 "expected_sha256": sums[f"{city}_illustrated_master.mp4"],
+                 "expected_sha256": sums.get(f"{city}_illustrated_master.mp4"),
                  "description": "\n\n".join([limits["promotion"]["description_line"], L["summary"], limits["channel_blurb"],
                                              FOOTAGE + "\n" + credit(music, "Tracks were trimmed and cross-faded."), L["hashtags"]])}
-    mp = ROOT / f"publish/meta/{city}_long.json"
-    mp.write_text(json.dumps(long_meta, indent=1, ensure_ascii=False) + "\n")
-
-    state = D / "RELEASE_STATE.json"            # resume here if a later step fails; never upload twice
-    if state.exists():
-        up = json.loads(state.read_text())
+    if shorts_only:
+        up, link, watch = None, STREAM, "▶ Ride along live, 24/7"
     else:
-        up = upload_long(city, D, mp)
-        state.write_text(json.dumps(up))
-    link = f"https://youtu.be/{up['video_id']}"
+        mp = ROOT / f"publish/meta/{city}_long.json"
+        mp.write_text(json.dumps(long_meta, indent=1, ensure_ascii=False) + "\n")
+        state = D / "RELEASE_STATE.json"            # resume here if a later step fails; never upload twice
+        if state.exists():
+            up = json.loads(state.read_text())
+        else:
+            up = upload_long(city, D, mp)
+            state.write_text(json.dumps(up))
+        link, watch = f"https://youtu.be/{up['video_id']}", "▶ Watch the full ride"
 
     shorts = []
     for i, t in ((1, t_s1), (2, t_s2)):
@@ -163,15 +186,14 @@ def main():
         start = 2.0 if i == 1 else float((D / "SHORT2_START").read_text()) if (D / "SHORT2_START").exists() else 100.0
         dur_a = json.loads((ROOT / "data/music/used.json").read_text())[city].get("durations_s", [999])[0]
         cr = credit(music[:1] if start + 25 <= dur_a - 4 else music, "Trimmed.")
-        text = "\n\n".join([limits["promotion"]["description_line"], S["summary"] + f"\n▶ Watch the full ride: {link}", limits["channel_blurb"],
+        text = "\n\n".join([limits["promotion"]["description_line"], S["summary"] + f"\n{watch}: {link}", limits["channel_blurb"],
                             FOOTAGE + "\n" + cr, S["hashtags"]])
         if "AI" in (text + " " + S["title"]).replace("-", " ").split():
             sys.exit("Short text mentions AI")
         shorts.append({"item": f"short_{i}", "title": S["title"], "text": text, "url": url, "due_at": t.isoformat(),
-                       "media_sha256": want, "built_sha256": sums[f.name]})
-    print(json.dumps({"city": city, "long_form": {**up, "publish_at": t_long.isoformat(),
-                                                   "media_sha256": long_meta["expected_sha256"]}, "shorts": shorts},
-                     ensure_ascii=False, indent=1))
+                       "media_sha256": want, "built_sha256": sums[f.name], "links_to": link})
+    lf = None if shorts_only else {**up, "publish_at": t_long.isoformat(), "media_sha256": long_meta["expected_sha256"]}
+    print(json.dumps({"city": city, "long_form": lf, "shorts": shorts}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
