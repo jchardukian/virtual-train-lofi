@@ -325,3 +325,6 @@ steps — trans skips transitions that already exist, so deleting them afterward
 - Short 2 titles rotate "by Train" / "Window Seat" / "Ride Through" / "Train Window" ("Lofi Train to" and plain "Lofi" dropped: 5-14 views).
 - 38 built cities are unreleased (archive) = runway to mid-January with no new builds. Winter/snow cities first in December.
 - Data 2026-12-06: Shorts 30-230 views each; 3-min long-forms 0-14; 8-hour uploads 0-6. Only Shorts reach people.
+- Owner 2026-12-06: extra Buffer channels cost money (not approved); the Analytics API is not available (the token has
+  no analytics scope). Instead `python3 pipeline/views_snapshot.py` once a day (any 4-hour check; it skips if today's
+  file exists) and compare days to pick titles, cities and post times. Commit publish/views/.
