@@ -1313,5 +1313,19 @@
   "links_to": "https://youtu.be/NemBUBJWEZc",
   "route": "shorts-only (no long-form)",
   "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'"
+ },
+ {
+  "city": "evergreen-winter-1",
+  "item": "evergreen_long_form",
+  "youtube_video_id": "1iWlgJuwuss",
+  "url": "https://youtu.be/1iWlgJuwuss",
+  "title": "Snowy Winter Train Ride ❄️🚆 4 Hours of Cozy Lofi to Study, Sleep & Relax",
+  "publish_at": "2026-12-07T19:00:00-06:00",
+  "media_sha256": "05b8d5ce6196f7ebe971cab48eae9c9f2146837e4533c1d8e5e58270dacb56fd",
+  "privacy": "private until publishAt",
+  "playlists": [
+   "winter"
+  ],
+  "authorised": "owner 2026-11-29: a 4-hour evergreen long-form twice a week"
  }
 ]
