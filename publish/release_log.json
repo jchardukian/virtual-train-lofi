@@ -1327,5 +1327,20 @@
    "winter"
   ],
   "authorised": "owner 2026-11-29: a 4-hour evergreen long-form twice a week"
+ },
+ {
+  "city": "evergreen-rain-1",
+  "item": "evergreen_long_form",
+  "youtube_video_id": "Nx3ScZbvu30",
+  "url": "https://youtu.be/Nx3ScZbvu30",
+  "title": "Rainy Night Train Ride 🌧️🚆 4 Hours of Cozy Lofi to Study, Sleep & Relax",
+  "publish_at": "2026-12-10T19:00:00-06:00",
+  "media_sha256": "8a628fb043cd8a249e7fcf930d6e6a0d6324c3e667800e19503db068d67ea8de",
+  "privacy": "private until publishAt",
+  "playlists": [
+   "rain",
+   "night"
+  ],
+  "authorised": "owner 2026-11-29: a 4-hour evergreen long-form twice a week"
  }
 ]
