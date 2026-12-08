@@ -1342,5 +1342,65 @@
    "night"
   ],
   "authorised": "owner 2026-11-29: a 4-hour evergreen long-form twice a week"
+ },
+ {
+  "city": "philadelphia",
+  "item": "short_1",
+  "title": "Snowy Afternoon in Philadelphia 🚆 #lofi #philadelphia #shorts",
+  "due_at": "2026-12-14T14:30:00-06:00",
+  "buffer_post_id": "6b1802ee0e7fb9834d3f2c98",
+  "media_sha256": "1e1776ba3928bbf5995424cae94d6232215780568e4f519dc5609ca315859d53",
+  "built_sha256": "df86d21b16f834dc21b8e346ac65811553cefb82e9ccc889bbd5f7b34da45772",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/b201c214a2788408f230695e/philadelphia_short_1.mp4",
+  "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
+  "status": "scheduled",
+  "links_to": "https://youtu.be/NemBUBJWEZc",
+  "route": "shorts-only (no long-form)",
+  "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'"
+ },
+ {
+  "city": "philadelphia",
+  "item": "short_2",
+  "title": "Train Window: Philadelphia 🎄 #lofi #philadelphia #shorts",
+  "due_at": "2026-12-14T20:30:00-06:00",
+  "buffer_post_id": "6b18036d8a30e5efa6cfa2a7",
+  "media_sha256": "f1367ccb3039bfc21a8cebecc07ba870685e8903ec678583bb39320a4f1bd2a7",
+  "built_sha256": "446b4aaf37b43a9e51b9159fb2aa31c90c1b1234f6d4a5424a896cd41c7c93ff",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/5b9d61c5c3ba6426bc99cdae/philadelphia_short_2.mp4",
+  "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
+  "status": "scheduled",
+  "links_to": "https://youtu.be/NemBUBJWEZc",
+  "route": "shorts-only (no long-form)",
+  "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'"
+ },
+ {
+  "city": "venice",
+  "item": "short_1",
+  "title": "Winter Morning in Venice 🚆 #lofi #venice #shorts",
+  "due_at": "2026-12-15T14:30:00-06:00",
+  "buffer_post_id": "6b18037137d5e8c5125b2ea4",
+  "media_sha256": "06667a4f4e2372fa21e6684c5e27bfb0cf58749da86878a9b072e8d3ff9fbbfd",
+  "built_sha256": "f9b633c91e2bd5c12bfb47528507c010b6941cfc4705dc26ac51cf336442b5f6",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/ea6895fcd45d80162379759d/venice_short_1.mp4",
+  "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
+  "status": "scheduled",
+  "links_to": "https://youtu.be/NemBUBJWEZc",
+  "route": "shorts-only (no long-form)",
+  "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'"
+ },
+ {
+  "city": "venice",
+  "item": "short_2",
+  "title": "Venice by Train 🚆 #lofi #venice #shorts",
+  "due_at": "2026-12-15T20:30:00-06:00",
+  "buffer_post_id": "6b1803740e7fb9834d3f8fc2",
+  "media_sha256": "379f862bf71969ae3d59e8a5f0c2333353cc9391e609b9f8e06f3119b8fd1546",
+  "built_sha256": "7b3bbad96505836d4da82eb1238c23de5d21678ab0479a14ddb67d0dcd46e970",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/6fa784723b29bc54cf7a7777/venice_short_2.mp4",
+  "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
+  "status": "scheduled",
+  "links_to": "https://youtu.be/NemBUBJWEZc",
+  "route": "shorts-only (no long-form)",
+  "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'"
  }
 ]
