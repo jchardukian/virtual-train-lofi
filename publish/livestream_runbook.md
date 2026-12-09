@@ -328,3 +328,8 @@ steps — trans skips transitions that already exist, so deleting them afterward
 - Owner 2026-12-06: extra Buffer channels cost money (not approved); the Analytics API is not available (the token has
   no analytics scope). Instead `python3 pipeline/views_snapshot.py` once a day (any 4-hour check; it skips if today's
   file exists) and compare days to pick titles, cities and post times. Commit publish/views/.
+
+## CHANNEL PAGE (2026-12-09)
+Owner flagged 4 subscribers on ~2.8K views (Shorts ~150-230 views each; the 24/7 stream itself only 28 views total).
+Done: channel description (with live link + ?sub_confirmation=1 link), channel keywords, unsubscribed trailer = NemBUBJWEZc,
+subscribe watermark (channel avatar, top-right, from 15 s) on long-form + live. All via the YouTube Data API, free.
