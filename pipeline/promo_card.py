@@ -13,7 +13,8 @@ from PIL import Image, ImageDraw, ImageFont
 FONT = "/usr/share/fonts/opentype/inter/Inter-%s.otf"
 TITLE = "Departing daily"
 SUB_LONG = "Live train rides around the world, 24/7 on this channel"
-SUB_SHORT = "Live train rides, 24/7 on this channel"
+SUB_SHORT = "A new city every day, live 24/7"
+TITLE_SHORT = "SUBSCRIBE"   # owner 2026-12-09: Shorts card asks for the subscribe (long-form keeps "Departing daily")
 
 
 def font(weight, size):
@@ -30,8 +31,9 @@ def card(w, h, short):
     d = ImageDraw.Draw(im)
     ft, fs = font("Bold", int((56 if short else 46) * k)), font("Medium", int((36 if short else 32) * k))
     sub = SUB_SHORT if short else SUB_LONG
+    title = TITLE_SHORT if short else TITLE
     pad, dot = int(28 * k), (0 if short else int(50 * k))
-    tw = max(d.textlength(TITLE, font=ft), d.textlength(sub, font=fs))
+    tw = max(d.textlength(title, font=ft) + (int(40 * k) if short else 0), d.textlength(sub, font=fs))
     bw, bh = int(tw + dot + pad * 2.6), int((170 if short else 150) * k)
     if short:
         x0, y0 = (w - bw) // 2, int(h * 0.70)              # above the title/caption/buttons YouTube draws on Shorts
@@ -44,6 +46,13 @@ def card(w, h, short):
         d.ellipse((x0 + pad, cy - dot // 2, x0 + pad + dot, cy + dot // 2), fill=(235, 80, 70, 255))
         r = dot // 5
         d.ellipse((x0 + pad + dot // 2 - r, cy - r, x0 + pad + dot // 2 + r, cy + r), fill=(255, 255, 255, 255))
+    if short:   # red subscribe pill
+        pw = d.textlength(title, font=ft) + int(40 * k)
+        px = x0 + (bw - pw) // 2
+        d.rounded_rectangle((px, y0 + int(16 * k), px + pw, y0 + int(86 * k)), int(14 * k), fill=(230, 33, 23, 255))
+        d.text((px + int(20 * k), y0 + int(20 * k)), title, font=ft, fill=(255, 255, 255, 255))
+        d.text((x0 + (bw - d.textlength(sub, font=fs)) // 2, y0 + int(104 * k)), sub, font=fs, fill=(255, 255, 255, 255))
+        return im
     d.text((tx, y0 + int(22 * k)), TITLE, font=ft, fill=(255, 236, 200, 255))
     d.text((tx, y0 + int((92 if short else 86) * k)), sub, font=fs, fill=(255, 255, 255, 255))
     return im

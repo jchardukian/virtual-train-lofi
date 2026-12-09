@@ -333,3 +333,6 @@ steps — trans skips transitions that already exist, so deleting them afterward
 Owner flagged 4 subscribers on ~2.8K views (Shorts ~150-230 views each; the 24/7 stream itself only 28 views total).
 Done: channel description (with live link + ?sub_confirmation=1 link), channel keywords, unsubscribed trailer = NemBUBJWEZc,
 subscribe watermark (channel avatar, top-right, from 15 s) on long-form + live. All via the YouTube Data API, free.
+Shorts card (owner 2026-12-09 "approved"): pipeline/promo_card.py --short now shows a red SUBSCRIBE pill + "A new city every day, live 24/7"
+in the last 4 s (long-form keeps "Departing daily"). The 14 Shorts scheduled Dec 9-15 were re-carded and their Buffer posts recreated
+(Buffer edit_post can't swap media without upload_asset, which needs a permission this connector lacks: recreate with URL, then delete the old post).
