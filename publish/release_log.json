@@ -1432,5 +1432,37 @@
   "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'",
   "card": "subscribe (owner 2026-12-09)",
   "replaced_post": "6b1803740e7fb9834d3f8fc2"
+ },
+ {
+  "city": "lake_bled",
+  "item": "short_1",
+  "title": "Misty Morning at Lake Bled 🚆 #lofi #lakebled #shorts",
+  "due_at": "2026-12-16T14:30:00-06:00",
+  "buffer_post_id": "6b1bfb3e660174a97ebc55d5",
+  "media_sha256": "0073000b6224431f4665cc99088dd4ad86575935fa7f87629c4d5cce23d4d232",
+  "built_sha256": "8e3e6e1d2c4b08010c2f45df5cbeed88fd6ec7451a8a8e01cfa1d977dae5131a",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/8e6e4c6151c876855060c458/lake_bled_short_1.mp4",
+  "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
+  "status": "scheduled",
+  "links_to": "https://youtu.be/NemBUBJWEZc",
+  "route": "shorts-only (no long-form)",
+  "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'",
+  "card": "subscribe (owner 2026-12-09)"
+ },
+ {
+  "city": "lake_bled",
+  "item": "short_2",
+  "title": "Train Window: Lake Bled 🌫️ #lofi #lakebled #shorts",
+  "due_at": "2026-12-16T20:30:00-06:00",
+  "buffer_post_id": "6b1bfb41bb52d4a6e665c50e",
+  "media_sha256": "c2de381b989b8f7a70fb0a29b3c73bb39043fc53ec80a7f71e89d436b37a5607",
+  "built_sha256": "dd26270ed4fb83652d4adbca8676ff483f4585a4a53294dcb1a563bb5dd875f2",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/d0016f36fbf367c238a8a054/lake_bled_short_2.mp4",
+  "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
+  "status": "scheduled",
+  "links_to": "https://youtu.be/NemBUBJWEZc",
+  "route": "shorts-only (no long-form)",
+  "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'",
+  "card": "subscribe (owner 2026-12-09)"
  }
 ]
