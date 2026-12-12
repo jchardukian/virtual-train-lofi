@@ -80,5 +80,19 @@
  "_notes": [
   "2026-11-27: opening painting removed (its top was cut off by the window: towers/spires/peaks ran off the visible area).",
   "2026-12-02: far_0.png was cropped through the Skytree (no top) and Tokyo Tower's tip touched the top edge. Painted a complete Skytree top (deck, neck, slim antenna) ending at art row 4 and a pointed Tokyo Tower tip; base 1074 -> 1110 so both tips sit well inside the window. Original kept as far_0_orig_cropped.png."
- ]
+ ],
+ "grade": {
+  "shadows": [
+   0.78,
+   0.8,
+   0.86
+  ],
+  "highlights": [
+   1.01,
+   1.0,
+   0.99
+  ],
+  "saturation": 1.3,
+  "gamma": 1.2
+ }
 }

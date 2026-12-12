@@ -80,5 +80,19 @@
  "ride_s": 180,
  "_notes": [
   "2026-11-27: opening painting removed (its top was cut off by the window: towers/spires/peaks ran off the visible area)."
- ]
+ ],
+ "grade": {
+  "shadows": [
+   0.85,
+   0.87,
+   0.9
+  ],
+  "highlights": [
+   1.01,
+   1.0,
+   0.99
+  ],
+  "saturation": 1.2,
+  "gamma": 1.12
+ }
 }

@@ -85,5 +85,19 @@
  "single_layer": true,
  "street_speed": 25,
  "gaps_ok": "single layer",
- "ride_s": 180
+ "ride_s": 180,
+ "grade": {
+  "shadows": [
+   0.85,
+   0.87,
+   0.9
+  ],
+  "highlights": [
+   1.01,
+   1.0,
+   0.99
+  ],
+  "saturation": 1.2,
+  "gamma": 1.12
+ }
 }
