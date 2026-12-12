@@ -66,11 +66,14 @@ SEC = 180               # owner 2026-11-27: 3-minute rides at 5x speed (was 300)
 STREET_SPEED = 25.0     # px/s at 1080p: owner 2026-11-26 picked 5x the old 5 px/s (one picture, so no street row to match;
                         # at 5 px/s the view looked like a still photo). Crosses the window in ~70 s.
 HAZE = (196, 208, 250)
-ART, ART_X2 = "work/cities_v3/", ROOT / "work/cities_x2"     # 4K renders use the 2x-upscaled art where it exists
+ART, ART_X2, ART_X4 = "work/cities_v3/", ROOT / "work/cities_x2", ROOT / "work/cities_x4"   # 4K renders use upscaled art where it exists
 
 
 def art(src, scale=1.0):
     """file and resize factor for a layer at the current render scale"""
+    rel = src[len(ART):] if src.startswith(ART) else "_work/" + src[len("work/"):]
+    if S > 1 and src.startswith("work/") and (ART_X4 / rel).exists():
+        return ART_X4 / rel, scale * S / 4
     if S > 1 and src.startswith(ART) and (ART_X2 / src[len(ART):]).exists():
         return ART_X2 / src[len(ART):], scale * S / 2
     return ROOT / src, scale * S
@@ -139,6 +142,10 @@ class City:
         SC = cv2.imread(str(ILL / "scene.png"))
         # sky: a city's own painted sky if given, otherwise the shared golden one
         sky_src = ROOT / cfg.get("sky", "work/chi/sky.png")
+        sky_rel = cfg.get("sky", "")
+        sky_rel = sky_rel[len(ART):] if sky_rel.startswith(ART) else "_work/" + sky_rel[len("work/"):]
+        if S > 1 and cfg.get("sky", "").startswith("work/") and (ART_X4 / sky_rel).exists():
+            sky_src = ART_X4 / sky_rel                     # 2026-12-12: the 4x-upscaled sky (the size below follows the file)
         sky = cv2.imread(str(sky_src))
         sky = cv2.resize(sky, None, fx=3000 * S / sky.shape[1], fy=3000 * S / sky.shape[1], interpolation=cv2.INTER_CUBIC)
         if cfg.get("sky_flip"):

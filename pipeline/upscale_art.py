@@ -3,10 +3,9 @@
 
   python3 pipeline/upscale_art.py <city> [--model path] [--threads 4]
 
-Every layer the city's settings use (except the sky, which is a soft gradient, and the treewall,
-which is blurred anyway) is enlarged 4x with Real-ESRGAN x4plus and brought back down to 2x,
+Every layer the city's settings use, the sky included (except the treewall, which is blurred anyway), is enlarged 4x with Real-ESRGAN x4plus and brought back down to 2x,
 which keeps the painted texture while sharpening edges. Output mirrors work/cities_v3/<city>/...
-under work/cities_x2/<city>/...; the renderer picks those files up when RENDER_SCALE=2.
+under work/cities_x4/<city>/... (and a 2x copy under work/cities_x2/); a RENDER_SCALE=2 render reads the 4x files.
 Transparent pixels are filled from their neighbours first so cut-out edges get no colour fringe,
 and fully transparent tiles are skipped.
 """
@@ -19,6 +18,12 @@ MODEL = ROOT / "work/models/RealESRGAN_x4plus.pth"
 TILE, PAD = 256, 12
 
 
+def rel_path(src):
+    """where a layer's upscaled copies live under work/cities_x2|x4/ (v3 art by its own path; older art, e.g. Tokyo's
+    work/v2/..., which was never upscaled before 2026-12-12, under _work/...)"""
+    return src[len("work/cities_v3/"):] if src.startswith("work/cities_v3/") else "_work/" + src[len("work/"):]
+
+
 def sources(city):
     cfg = json.loads((ROOT / f"cities/illustrated/{city}.json").read_text())
     found = set()
@@ -26,7 +31,7 @@ def sources(city):
     def walk(o):
         if isinstance(o, dict):
             for k, v in o.items():
-                if k == "src" and isinstance(v, str) and v.startswith("work/cities_v3/"):
+                if k == "src" and isinstance(v, str) and v.startswith("work/"):
                     found.add(v)
                 else:
                     walk(v)
@@ -35,7 +40,9 @@ def sources(city):
                 walk(v)
     walk(cfg)
     found.discard(cfg.get("treewall_cfg", {}).get("src"))
-    found.discard(cfg.get("sky"))
+    # 2026-12-12: the sky is ~45% of the screen and its 1536 px picture was enlarged ~4x (blotchy clouds): upscale it too
+    if str(cfg.get("sky", "")).startswith("work/"):
+        found.add(cfg["sky"])
     return sorted(found)
 
 
@@ -65,8 +72,7 @@ def upscale(model, torch, rgb, a):
                     continue
                 r = model(x[:, :, i0:i1, j0:j1]).clamp(0, 1)[0].numpy().transpose(1, 2, 0)
                 y[i * 4:ie * 4, j * 4:je * 4] = r[(i - i0) * 4:(ie - i0) * 4, (j - j0) * 4:(je - j0) * 4]
-    y = cv2.resize(y[..., ::-1], (W * 2, H * 2), interpolation=cv2.INTER_AREA)
-    return y
+    return y[..., ::-1]                           # 4x, BGR (2026-12-12: the 4x result is kept; the 2x copy is made from it)
 
 
 def main():
@@ -81,9 +87,9 @@ def main():
     model = ModelLoader().load_from_file(a.model).eval()
     t0 = time.time()
     for src in sources(a.city):
-        dst = ROOT / "work/cities_x2" / src[len("work/cities_v3/"):]
+        dst, dst4 = ROOT / "work/cities_x2" / rel_path(src), ROOT / "work/cities_x4" / rel_path(src)
         srcp = ROOT / src
-        if dst.exists() and dst.stat().st_mtime > srcp.stat().st_mtime:
+        if all(d.exists() and d.stat().st_mtime > srcp.stat().st_mtime for d in (dst, dst4)):
             continue
         im = cv2.imread(str(srcp), cv2.IMREAD_UNCHANGED)
         if im.ndim == 2:
@@ -92,16 +98,19 @@ def main():
         alpha = im[..., 3].astype(np.float32) / 255 if im.shape[2] == 4 else np.ones(im.shape[:2], np.float32)
         if im.shape[2] == 4:
             rgb = fill_transparent(rgb, alpha)
-        up = upscale(model, torch, rgb, alpha)
-        out = np.clip(up * 255 + 0.5, 0, 255).astype(np.uint8)
-        if im.shape[2] == 4:
-            a2 = cv2.resize(im[..., 3], (im.shape[1] * 2, im.shape[0] * 2), interpolation=cv2.INTER_LANCZOS4)
-            out = np.dstack([out, a2])
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        tmp = dst.with_suffix(".tmp.png")
-        cv2.imwrite(str(tmp), out)
-        tmp.replace(dst)                          # never leave a half-written file the renderer could pick up
-        print(f"  {src} {im.shape[1]}x{im.shape[0]} -> 2x", flush=True)
+        up4 = upscale(model, torch, rgb, alpha)
+        h, w = alpha.shape
+        # owner 2026-12-12 ("Singapore looks higher quality than many of the other cities"): most cities' art is enlarged
+        # 2-4x on screen, so a 4K render now reads the full 4x result instead of the 2x copy (no second enlargement)
+        for d, k, up in ((dst4, 4, up4), (dst, 2, cv2.resize(up4, (w * 2, h * 2), interpolation=cv2.INTER_AREA))):
+            out = np.clip(up * 255 + 0.5, 0, 255).astype(np.uint8)
+            if im.shape[2] == 4:
+                out = np.dstack([out, cv2.resize(im[..., 3], (w * k, h * k), interpolation=cv2.INTER_LANCZOS4)])
+            d.parent.mkdir(parents=True, exist_ok=True)
+            tmp = d.with_suffix(".tmp.png")
+            cv2.imwrite(str(tmp), out)
+            tmp.replace(d)                        # never leave a half-written file the renderer could pick up
+        print(f"  {src} {w}x{h} -> 4x and 2x", flush=True)
     print(f"{a.city} art upscaled in {time.time() - t0:.0f} s")
 
 

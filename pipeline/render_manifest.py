@@ -45,6 +45,9 @@ def inputs(config):
             x2 = ROOT / "work/cities_x2" / s[len("work/cities_v3/"):] if s.startswith("work/cities_v3/") else None
             if x2 is not None and x2.exists():
                 art["x2:" + s] = sha(x2)
+            x4 = ROOT / "work/cities_x4" / (s[len("work/cities_v3/"):] if s.startswith("work/cities_v3/") else "_work/" + s[len("work/"):]) if s.startswith("work/") else None
+            if x4 is not None and x4.exists():
+                art["x4:" + s] = sha(x4)
     return {"config_sha256": sha(config), "render_scale": scale, "code": {c: sha(ROOT / c) for c in CODE}, "art": art}
 
 
