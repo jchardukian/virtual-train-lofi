@@ -201,7 +201,14 @@ def plan(day, minutes=240, cities=None):
                 break
             order.append(c); total += add[c]
     pc, el = music_pool()
+    # owner 2026-12-12 (watching on TV): the guitar songs are the catchiest; chimes/bells and piano less so.
+    # Guitar songs come round twice as often as the piano/Rhodes ones (never back to back).
+    gtr = [t for t in el if "guitar" in t]
+    el = gtr + [t for t in el if "guitar" not in t] + gtr
     rnd.shuffle(pc); rnd.shuffle(el)
+    for k in range(1, len(el)):
+        if el[k] == el[k - 1]:
+            el.append(el.pop(k))
     # mostly Purrple Cat, with an ElevenLabs song every third track (the owner's favourite, el_2, early on)
     tracks, i, j = [], 0, 0
     while len(tracks) < 120:
