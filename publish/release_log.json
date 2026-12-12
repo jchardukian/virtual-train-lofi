@@ -1464,5 +1464,37 @@
   "route": "shorts-only (no long-form)",
   "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'",
   "card": "subscribe (owner 2026-12-09)"
+ },
+ {
+  "city": "edinburgh",
+  "item": "short_1",
+  "title": "Rainy Afternoon in Edinburgh 🚆 #lofi #edinburgh #shorts",
+  "due_at": "2026-12-17T14:30:00-06:00",
+  "buffer_post_id": "6b1d4c96bc9ba00e326a733d",
+  "media_sha256": "0fbd19586a707ffb75782da55325520eeea6b07761a52df625f30d0b1b9b6e42",
+  "built_sha256": "3afa999809227a058354ffec1498cf4187eefc80c37b9eed3d655719331dbf23",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/8f271594846eb4aa6e10aec8/edinburgh_short_1.mp4",
+  "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
+  "status": "scheduled",
+  "links_to": "https://youtu.be/NemBUBJWEZc",
+  "route": "shorts-only (no long-form)",
+  "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'",
+  "card": "subscribe (owner 2026-12-09)"
+ },
+ {
+  "city": "edinburgh",
+  "item": "short_2",
+  "title": "Edinburgh by Train 🚆 #lofi #edinburgh #shorts",
+  "due_at": "2026-12-17T20:30:00-06:00",
+  "buffer_post_id": "6b1d4c9dbc9ba00e326a7365",
+  "media_sha256": "20a044778bb8900e0cb4a587021bd456f8bdd34febc096987e1cc16ea7c89894",
+  "built_sha256": "13ce66991a206923d74a1fbc1bca3605818b7a62a80a264a3a12ee4cfe0f2ded",
+  "delivery_url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/1bd987fad4145efee5ea3fdd/edinburgh_short_2.mp4",
+  "channel": "Lofi Train POV (UCLjE-J4o5HSXz1cCokDdZbQ)",
+  "status": "scheduled",
+  "links_to": "https://youtu.be/NemBUBJWEZc",
+  "route": "shorts-only (no long-form)",
+  "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'",
+  "card": "subscribe (owner 2026-12-09)"
  }
 ]
