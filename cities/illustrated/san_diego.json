@@ -36,7 +36,7 @@
  },
  "backdrop": [
   {
-   "src": "work/cities_v3/san_diego/sprites/far_0.png",
+   "src": "work/cities_v3/san_diego/sprites/far_0_mirrored.png",
    "scale": 2.423,
    "tile": true,
    "speed": 25,
@@ -80,7 +80,8 @@
  ],
  "ground_first": true,
  "_notes": [
-  "2026-11-24: removed close-up landmarks_4.png: the same landmark is in the distant skyline, so it showed twice."
+  "2026-11-24: removed close-up landmarks_4.png: the same landmark is in the distant skyline, so it showed twice.",
+  "2026-12-12: the Coronado Bridge ran off the right edge of far_0, so the deck ended in mid-air at the loop join; far_0_mirrored is far_0 plus its mirror image, so the bridge spans the join and lands on both shores."
  ],
  "gaps_ok": "single layer",
  "single_layer": true,
