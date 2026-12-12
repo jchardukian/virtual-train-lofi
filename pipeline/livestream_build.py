@@ -176,6 +176,10 @@ def names():
 
 def music_pool():
     pc = sorted((ROOT / "work/music_lib").glob("*.mp3"))
+    sp = ROOT / "data/music/stream_pool.json"      # owner 2026-12-12: fewer bells/chimes and crackly tracks on the stream
+    if sp.exists():
+        drop = set(json.loads(sp.read_text())["exclude"])
+        pc = [p for p in pc if p.name not in drop]
     el = [ROOT / f"work/music_el/{n}.mp3" for n in EL_OK]
     return [str(p) for p in pc], [str(p) for p in el]
 
