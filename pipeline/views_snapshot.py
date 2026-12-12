@@ -27,3 +27,9 @@ for i in range(0, len(ids), 50):
 out.write_text(json.dumps({"taken": datetime.datetime.utcnow().isoformat() + "Z", "channel": ch["statistics"], "videos": vids},
                           indent=1, ensure_ascii=False) + "\n")
 print(out)
+# 2026-12-12: Buffer can't set tags, so tag any new uploads for search as part of the daily snapshot
+try:
+    import seo_tag_shorts
+    seo_tag_shorts.main()
+except Exception as e:
+    print("tagging skipped:", e)
