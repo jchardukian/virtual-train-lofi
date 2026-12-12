@@ -18,7 +18,10 @@ import livestream_build as LB  # noqa: E402
 
 
 LIVE247 = ROOT / "publish/live247.json"
-TITLE_247 = "Lofi Train Around the World 🌍🚆 24/7 Live | Cozy Chill Beats to Study, Sleep & Relax"
+# 2026-12-12 (owner: show up in search): lead with the phrases people actually type ("lofi train ride", "train window")
+TITLE_247 = "Lofi Train Ride 24/7 Live 🚆 Cozy Train Window Around the World | Lofi to Study, Sleep & Relax"
+LEAD_247 = ("Lofi Train Ride live 24/7: cozy train window views of cities around the world, with lofi hip hop and "
+            "chillhop to study, sleep and relax.")
 
 
 def live247(day, start):
@@ -31,6 +34,7 @@ def live247(day, start):
     desc = desc.replace("Ride the train around the world for eight hours of lofi and chillhop.",
                         "Ride the train around the world, live 24/7, with lofi and chillhop the whole way.")
     desc = desc.replace("The route:", "The route right now:")
+    desc = LEAD_247 + "\n\n" + desc
     if "AI" in desc.replace("-", " ").split() or "AI" in TITLE_247.split():
         sys.exit("description mentions AI")
     tok = access_token()
