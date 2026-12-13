@@ -31,7 +31,7 @@
  },
  "backdrop": [
   {
-   "src": "work/cities_v3/san_francisco/sprites/far_0_clean.png",
+   "src": "work/cities_v3/san_francisco/sprites/far_0_mirrored.png",
    "scale": 3.95,
    "tile": true,
    "speed": 25,
@@ -80,7 +80,8 @@
   "2026-11-24: removed the close-up Coit Tower (landmarks_3.png); it is in the skyline art.",
   "2026-11-24: removed the Golden Gate Bridge tower (landmarks_0) from the street; a bridge tower among houses looked wrong, and the opening already shows the bridge.",
   "2026-11-27: opening painting removed (its top was cut off by the window: towers/spires/peaks ran off the visible area).",
-  "2026-11-28: Salesforce Tower ran off the window top (skyline top at y=-5): scale 4.135 -> 3.95 (top ~y=54). far_0_clean.png: removed a floating grey fog wisp above the hill/downtown gap and filled a see-through hole."
+  "2026-11-28: Salesforce Tower ran off the window top (skyline top at y=-5): scale 4.135 -> 3.95 (top ~y=54). far_0_clean.png: removed a floating grey fog wisp above the hill/downtown gap and filled a see-through hole.",
+  "2026-12-13: the loop join showed a hard vertical edge (the hill's cut-off left end met the low buildings at the right end). far_0_mirrored = far_0_clean (trimmed to its first solid column) plus its mirror image, so the loop has no seam."
  ],
  "single_layer": true,
  "street_speed": 25,
