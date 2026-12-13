@@ -17,7 +17,7 @@ if [ "${REUSE_VIDEO:-0}" = "1" ] && python3 pipeline/render_manifest.py verify c
   echo "$C: reusing verified render"
 else
   rm -f "$D/${C}_illustrated_video.mp4" "$D/${C}_illustrated_video.render.json"
-  python3 pipeline/illustrated_city.py cities/illustrated/$C.json "$D/${C}_illustrated_video.mp4" 2> >(grep -v libpng >&2)
+  python3 pipeline/illustrated_city.py cities/illustrated/$C.json "$D/${C}_illustrated_video.mp4" --jobs ${RENDER_JOBS:-3} 2> >(grep -v libpng >&2)
   [ -s "$D/${C}_illustrated_video.mp4" ] || { echo "RENDER FAILED for $C"; exit 1; }
   python3 pipeline/render_manifest.py write cities/illustrated/$C.json "$D/${C}_illustrated_video.mp4"
 fi
