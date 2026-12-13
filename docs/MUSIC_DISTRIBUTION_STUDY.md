@@ -236,7 +236,14 @@ The proposed $25–50 budget is realistic, but **20–30 tracks is too many for 
 **Total incremental spend: $23.99.**
 
 ### Samples prepared (ACE-Step 1.5, free, MIT, CPU)
-See `docs/music_samples/README.md` for the track list, measurements and provenance.
+Three mastered 2:30 tracks are in `docs/music_samples/`. The README there has the track list, measurements and provenance.
+
+- **Speed:** about 7 minutes of CPU time per 2:30 track on 4 cores. About 30 tracks could be made in one night on one server.
+- **Mastering:** all three are at −14 LUFS and −1 dBTP.
+- **Automatic checks:** no clipping and no gaps.
+- **Weak spots:**
+  - The high end is duller than our ElevenLabs songs.
+  - Two of the three have high click counts. That may be the drums, or real crackle.
 
 I could not judge them by ear, and the audio-tagging model is not fine-grained enough to grade production quality. **The owner's listening test is the real gate.**
 
