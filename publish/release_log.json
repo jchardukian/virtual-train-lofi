@@ -1496,5 +1496,21 @@
   "route": "shorts-only (no long-form)",
   "authorised": "owner 2026-12-06: 'I'm fine dropping the 3 min daily videos ... focus on getting out to more viewers'",
   "card": "subscribe (owner 2026-12-09)"
+ },
+ {
+  "city": "tokyo",
+  "item": "short_1",
+  "title": "Spring Afternoon in Tokyo 🚆 #lofi #tokyo #shorts",
+  "due_at": "2026-12-18T14:30:00-06:00",
+  "buffer_post_id": "6b1f5b825f81751efe44bd69",
+  "media_sha256": "e6eba771bb5568121d1311002ef48507fe844f3697139cbeb28a15186b1ecea3"
+ },
+ {
+  "city": "tokyo",
+  "item": "short_2",
+  "title": "Tokyo by Train 🚆 #lofi #tokyo #shorts",
+  "due_at": "2026-12-18T20:30:00-06:00",
+  "buffer_post_id": "6b1f5c945f81751efe45198b",
+  "media_sha256": "cabd7ba4dc0ee08572c6f1b437305afa5daeeb15b3eb908557069d31aacf25c4"
  }
 ]
