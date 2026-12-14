@@ -342,3 +342,6 @@ in the last 4 s (long-form keeps "Departing daily"). The 14 Shorts scheduled Dec
 - City quality rebuilds (sharper 4x art, grades for washed-out cities, San Diego bridge, Vancouver mountains/seam) run on both servers as the `citybuild` unit (/root/rb_runner.sh, log /root/citybuild.log): one city at a time, only while no stream build is in its build phase, MemoryMax 4.5G, OOMScoreAdjust 1000. On 2026-12-12 a parallel 4K render OOM-killed a stream build; if that ever happens again stop citybuild and restart the stream build first.
 - Stream music: guitar songs weighted 2x; data/music/stream_pool.json drops bell/chime-led and heavy-crackle tracks and adds 9 clean guitar tracks. New music files go to the servers separately (the stream package limit is ~100 MB).
 - Search: 24/7 title/description lead with searched phrases (pipeline/livestream_broadcast.py); views_snapshot.py also tags new Shorts; weekly pipeline/search_rank.py.
+
+## 2026-12-14 owner: Spotify / original-music distribution PARKED
+Revisit only when the channel reaches 1,000 subscribers (the 4-hour check sends one reminder then). Study: docs/MUSIC_DISTRIBUTION_STUDY.md. Do not raise it before then.
