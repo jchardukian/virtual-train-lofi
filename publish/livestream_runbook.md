@@ -345,3 +345,6 @@ in the last 4 s (long-form keeps "Departing daily"). The 14 Shorts scheduled Dec
 
 ## 2026-12-14 owner: Spotify / original-music distribution PARKED
 Revisit only when the channel reaches 1,000 subscribers (the 4-hour check sends one reminder then). Study: docs/MUSIC_DISTRIBUTION_STUDY.md. Do not raise it before then.
+- 2026-12-14 14:55Z: Hallstatt (server rebuild 2026-12-14) FAILS the in-motion check: its strip is the painting plus its mirror image
+  (kaleidoscope V-shaped peaks, thin seam line at the centre) = visible loop join. Removed from publish/stream_ok.json, so it is
+  excluded from builds from 2026-12-15-0800 on. A real fix needs a second non-mirrored painting (paid image generation = owner OK).
