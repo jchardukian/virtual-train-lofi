@@ -1528,5 +1528,13 @@
   "due_at": "2026-12-19T20:30:00-06:00",
   "buffer_post_id": "6b20ac70cc9637228445bdf6",
   "media_sha256": "7a496541ed254d1739fed7ce8d67db79cf28e988839b28cac2f4367cfa0fc52b"
+ },
+ {
+  "city": "detroit",
+  "item": "season_short",
+  "title": "Snowy Christmas Night in Detroit ❄️ Cozy Lofi Train #shorts",
+  "due_at": "2026-12-16T08:30:00-06:00",
+  "buffer_post_id": "6b214cdf844a1085c3ae3694",
+  "media_sha256": "83a5b250c79c9728fef0c8d4bfd2f65575b811c6fd719899600e2b99e16ca17a"
  }
 ]
