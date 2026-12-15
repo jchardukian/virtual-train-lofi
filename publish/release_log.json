@@ -1536,5 +1536,21 @@
   "due_at": "2026-12-16T08:30:00-06:00",
   "buffer_post_id": "6b214cdf844a1085c3ae3694",
   "media_sha256": "83a5b250c79c9728fef0c8d4bfd2f65575b811c6fd719899600e2b99e16ca17a"
+ },
+ {
+  "city": "prague",
+  "item": "season_short",
+  "title": "Christmas Market Evening in Prague 🎄 Snowy Lofi Train #shorts",
+  "due_at": "2026-12-17T08:30:00-06:00",
+  "buffer_post_id": "6b2190068d03dfd0b222b752",
+  "media_sha256": "87b44a80977dbf9e118065fb5a11bcb25b956ee1015d85db797f9681149b91f1"
+ },
+ {
+  "city": "reykjavik",
+  "item": "season_short",
+  "title": "Northern Lights Christmas Night in Reykjavik ❄️ Lofi #shorts",
+  "due_at": "2026-12-18T08:30:00-06:00",
+  "buffer_post_id": "6b21934b93c5b5ab8e49fb40",
+  "media_sha256": "6256d0339bface1ef496feadda059023319233847f83289ebd8d95345730a269"
  }
 ]
