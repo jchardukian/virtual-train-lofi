@@ -1512,5 +1512,21 @@
   "due_at": "2026-12-18T20:30:00-06:00",
   "buffer_post_id": "6b1f5c945f81751efe45198b",
   "media_sha256": "cabd7ba4dc0ee08572c6f1b437305afa5daeeb15b3eb908557069d31aacf25c4"
+ },
+ {
+  "city": "hong_kong",
+  "item": "short_1",
+  "title": "Rainy Evening in Hong Kong 🚆 #lofi #hongkong #shorts",
+  "due_at": "2026-12-19T14:30:00-06:00",
+  "buffer_post_id": "6b20ac6e8f61f5c2da4a728f",
+  "media_sha256": "8324088d43604f26d2506d1f8397c188bcb19fefa2852ee82af86adeab992206"
+ },
+ {
+  "city": "hong_kong",
+  "item": "short_2",
+  "title": "Rainy Night in Hong Kong 🌧️ #lofi #hongkong #shorts",
+  "due_at": "2026-12-19T20:30:00-06:00",
+  "buffer_post_id": "6b20ac70cc9637228445bdf6",
+  "media_sha256": "7a496541ed254d1739fed7ce8d67db79cf28e988839b28cac2f4367cfa0fc52b"
  }
 ]
