@@ -84,10 +84,27 @@ def _save_history(hist):
         print("thumb history not saved:", e, file=sys.stderr)
 
 
+def _winter(now=None):
+    """owner 2026-12-15 (winter push approved): 1 Dec - 6 Jan the thumbnail prefers a snowy city when the slot has one"""
+    import datetime
+    d = (now or datetime.datetime.now(datetime.timezone.utc)).date()
+    return (d.month == 12) or (d.month == 1 and d.day <= 6)
+
+
+def _snowy(city):
+    try:
+        cfg = pathlib.Path(__file__).resolve().parent.parent / f"cities/illustrated/{city}.json"
+        return (json.loads(cfg.read_text()).get("weather") or "").lower() == "snow"
+    except Exception:
+        return False
+
+
 def make(video, out, avoid_recent=True):
     hist = _history() if avoid_recent else []
     recent = set(hist[-KEEP:])
     rides = sorted(ride_frames(video), key=lambda x: score(x[2]), reverse=True)
+    if _winter():                                  # snowy cities first (stable sort keeps the score order inside each group)
+        rides.sort(key=lambda x: not _snowy(x[0]))
     city = None
     pick = next(((c, t, im) for c, t, im in rides if score(im) >= 0 and c not in recent), rides[0] if rides else None)
     if pick:

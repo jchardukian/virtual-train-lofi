@@ -22,6 +22,17 @@ LIVE247 = ROOT / "publish/live247.json"
 TITLE_247 = "Lofi Train Ride 24/7 Live 🚆 Cozy Train Window Around the World | Lofi to Study, Sleep & Relax"
 LEAD_247 = ("Lofi Train Ride live 24/7: cozy train window views of cities around the world, with lofi hip hop and "
             "chillhop to study, sleep and relax.")
+# owner 2026-12-15 (growth: snowy Shorts pull 5-10x the views; "1 and 2 are approved ... I guess that's still fine"):
+# seasonal title + lead from 1 to 26 December, the standard ones the rest of the year. Applied at every slot handover.
+XMAS_TITLE = "Christmas Lofi Train Ride 24/7 🎄 Cozy Train Window Around the World | Lofi to Study & Relax"
+XMAS_LEAD = ("Cozy Christmas lofi train ride, live 24/7: snowy cities, twinkling city lights and train window views around "
+             "the world, with lofi hip hop and chillhop to study, sleep and relax.")
+
+
+def seasonal(now=None):
+    """(title, lead) for the date: Christmas from 1 to 26 December, else the standard ones"""
+    d = (now or datetime.datetime.now(datetime.timezone.utc)).date()
+    return (XMAS_TITLE, XMAS_LEAD) if d.month == 12 and d.day <= 26 else (TITLE_247, LEAD_247)
 
 
 def live247(day, start):
@@ -34,8 +45,9 @@ def live247(day, start):
     desc = desc.replace("Ride the train around the world for eight hours of lofi and chillhop.",
                         "Ride the train around the world, live 24/7, with lofi and chillhop the whole way.")
     desc = desc.replace("The route:", "The route right now:")
-    desc = LEAD_247 + "\n\n" + desc
-    if "AI" in desc.replace("-", " ").split() or "AI" in TITLE_247.split():
+    title, lead = seasonal()
+    desc = lead + "\n\n" + desc
+    if "AI" in desc.replace("-", " ").split() or "AI" in title.split():
         sys.exit("description mentions AI")
     tok = access_token()
     st = json.loads(LIVE247.read_text()) if LIVE247.exists() else None
@@ -47,7 +59,7 @@ def live247(day, start):
     if not st:
         start_z = datetime.datetime.fromisoformat(start).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         b = call("POST", f"{API}/youtube/v3/liveBroadcasts?part=snippet,status,contentDetails", tok, {
-            "snippet": {"title": TITLE_247, "description": desc, "scheduledStartTime": start_z},
+            "snippet": {"title": title, "description": desc, "scheduledStartTime": start_z},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
             "contentDetails": {"enableAutoStart": True, "enableAutoStop": False, "enableDvr": True, "recordFromStart": True,
                                "latencyPreference": "normal", "enableEmbed": False}})
@@ -69,7 +81,7 @@ def live247(day, start):
     else:
         cur = b[0]["snippet"]
         call("PUT", f"{API}/youtube/v3/liveBroadcasts?part=snippet", tok, {"id": st["broadcast_id"], "snippet": {
-            "title": cur["title"], "description": desc, "scheduledStartTime": cur["scheduledStartTime"]}})
+            "title": title, "description": desc, "scheduledStartTime": cur["scheduledStartTime"]}})
         print("description updated for", day, file=sys.stderr)
     import urllib.request
     try:
@@ -82,7 +94,7 @@ def live247(day, start):
         print("THUMBNAIL NOT SET:", e, file=sys.stderr)
     s = call("GET", f"{API}/youtube/v3/liveStreams?part=cdn&id={st['stream_id']}", tok)["items"][0]
     ing = s["cdn"]["ingestionInfo"]
-    out = {"date": day, "title": TITLE_247, "broadcast_id": st["broadcast_id"], "stream_id": st["stream_id"],
+    out = {"date": day, "title": title, "broadcast_id": st["broadcast_id"], "stream_id": st["stream_id"],
            "scheduled_start": start, "watch_url": st["watch_url"], "rtmp": f"{ing['ingestionAddress']}/{ing['streamName']}",
            "mode": "24/7"}
     d = LB.WORK / day

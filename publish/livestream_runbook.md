@@ -348,3 +348,8 @@ Revisit only when the channel reaches 1,000 subscribers (the 4-hour check sends 
 - 2026-12-14 14:55Z: Hallstatt (server rebuild 2026-12-14) FAILS the in-motion check: its strip is the painting plus its mirror image
   (kaleidoscope V-shaped peaks, thin seam line at the centre) = visible loop join. Removed from publish/stream_ok.json, so it is
   excluded from builds from 2026-12-15-0800 on. A real fix needs a second non-mirrored painting (paid image generation = owner OK).
+- 2026-12-15 owner approved the winter push ("1 and 2 are approved"): (1) a third "season" Short per snowy city, cut by
+  pipeline/season_short.py from a part of the ride its two Shorts did not show, posted 08:30 CT Dec 16-24 (release_log
+  item "season_short"); (2) the 24/7 broadcast uses a Christmas title + lead from 1 to 26 Dec (livestream_broadcast.seasonal(),
+  re-applied at every slot handover, standard title again from 27 Dec) and the stream thumbnail prefers a snowy city
+  1 Dec - 6 Jan (stream_thumbnail._winter). Not every city is snowy; the owner said that is fine.
