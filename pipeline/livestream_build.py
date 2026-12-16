@@ -375,6 +375,40 @@ def exact_piece(path, a, b, kind):
     return out
 
 
+SUB_EVERY, SUB_FIRST, SUB_SHOW = 1080.0, 420.0, 8.0     # owner 2026-12-16: subscribe popup every 15-20 min
+
+
+def sub_popup(day):
+    """The subscribe popup (promo_card.stream_card): a panel-sized clip with alpha, one SUB_EVERY-long cycle that the
+    assemble step loops under the whole stream (shown SUB_SHOW s at SUB_FIRST into each cycle, fading in and out).
+    Popups that would fall on a 'next stop' countdown or tunnel (with 15 s of margin) are skipped.
+    Returns (clip, x, y, skip expression for overlay's enable)."""
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import promo_card
+    panel, x, y = promo_card.stream_card(W, H)
+    clip = WORK / "sub_popup.mov"
+    png = WORK / "sub_popup.png"
+    panel.save(png)
+    a, b = SUB_FIRST, SUB_FIRST + SUB_SHOW - 0.8
+    sh("ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(png), "-t", str(SUB_EVERY),
+       "-vf", f"format=rgba,fade=t=in:st={a}:d=0.8:alpha=1,fade=t=out:st={b}:d=0.8:alpha=1",
+       "-c:v", "qtrle", str(clip))
+    t, busy = 0.0, []
+    for _, s, e, kind in pieces(day):
+        if kind == "trans":
+            busy.append((t - 15, t + (e - s) + 15))
+        t += e - s
+    skip = []
+    k = 0
+    while k * SUB_EVERY < t:
+        s = k * SUB_EVERY + SUB_FIRST
+        if any(s < hi and s + SUB_SHOW > lo for lo, hi in busy):
+            skip.append(f"between(t,{s - 1:.1f},{s + SUB_SHOW + 1:.1f})")
+        k += 1
+    print(f"subscribe popups: {k - len(skip)} shown, {len(skip)} skipped (on a transition)", flush=True)
+    return clip, x, y, "+".join(skip) or "0"
+
+
 def assemble(day):
     d = WORK / day
     lst = d / "list.txt"
@@ -385,8 +419,16 @@ def assemble(day):
         for path, a, b, kind in pieces(day):
             f.write(f"file '{exact_piece(path, a, b, kind)}'\n")
     out = d / "stream.mp4"
-    sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(d / "audio.m4a"),
-       "-map", "0:v", "-map", "1:a", "-vf", f"setpts=N/{FPS}/TB,fps={FPS}",
+    try:                                   # a broken popup must never cost a stream: fall back to none
+        clip, x, y, skip = sub_popup(day)
+        pop = ["-stream_loop", "-1", "-i", str(clip)]
+        vf = (f"[0:v]setpts=N/{FPS}/TB,fps={FPS}[b];[2:v]setpts=N/{FPS}/TB[c];"
+              f"[b][c]overlay={x}:{y}:eof_action=pass:enable='not({skip})'[v]")
+    except Exception as e:
+        print("subscribe popup skipped:", e, flush=True)
+        pop, vf = [], f"[0:v]setpts=N/{FPS}/TB,fps={FPS}[v]"
+    sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(d / "audio.m4a"), *pop,
+       "-map", "[v]", "-map", "1:a", "-filter_complex", vf,
        "-c:v", "libx264", "-preset", "veryfast", "-b:v", "6000k", "-maxrate", "6800k", "-bufsize", "12000k",
        "-g", str(2 * FPS), "-keyint_min", str(2 * FPS), "-sc_threshold", "0", "-pix_fmt", "yuv420p", "-c:a", "copy",
        "-shortest", "-movflags", "+faststart", str(out))

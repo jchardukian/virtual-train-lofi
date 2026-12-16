@@ -353,3 +353,11 @@ Revisit only when the channel reaches 1,000 subscribers (the 4-hour check sends 
   item "season_short"); (2) the 24/7 broadcast uses a Christmas title + lead from 1 to 26 Dec (livestream_broadcast.seasonal(),
   re-applied at every slot handover, standard title again from 27 Dec) and the stream thumbnail prefers a snowy city
   1 Dec - 6 Jan (stream_thumbnail._winter). Not every city is snowy; the owner said that is fine.
+
+## Subscribe popup in the 24/7 stream (owner 2026-12-16)
+Owner: "add a subscriber popup to the live stream every once in a while maybe every 15-20 min". `livestream_build.py
+assemble` burns a small SUBSCRIBE panel ("New train rides every day, live 24/7", promo_card.stream_card) into the stream
+file, bottom-left inside the window, for 8 s (fades in/out) every 18 min (SUB_EVERY / SUB_FIRST / SUB_SHOW). A popup that
+would land on a 'next stop' countdown or tunnel (±15 s) is skipped. If the popup step fails the build carries on without
+it. Fonts ship in assets/fonts (Inter, OFL) because the stream servers lack them; the package list includes
+pipeline/promo_card.py and those fonts. First stream with it: build 2026-12-16-1600 (on air Dec 16 22:00Z).

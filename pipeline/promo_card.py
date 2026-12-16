@@ -17,11 +17,16 @@ SUB_SHORT = "A new city every day, live 24/7"
 TITLE_SHORT = "SUBSCRIBE"   # owner 2026-12-09: Shorts card asks for the subscribe (long-form keeps "Departing daily")
 
 
+BUNDLED = str(pathlib.Path(__file__).resolve().parent.parent / "assets/fonts/Inter-%s.otf")   # stream servers lack Inter
+
+
 def font(weight, size):
-    try:
-        return ImageFont.truetype(FONT % weight, size)
-    except OSError:
-        return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
+    for f in (FONT % weight, BUNDLED % weight, "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+        try:
+            return ImageFont.truetype(f, size)
+        except OSError:
+            pass
+    return ImageFont.load_default(size)
 
 
 def card(w, h, short):
@@ -56,6 +61,29 @@ def card(w, h, short):
     d.text((tx, y0 + int(22 * k)), TITLE, font=ft, fill=(255, 236, 200, 255))
     d.text((tx, y0 + int((92 if short else 86) * k)), sub, font=fs, fill=(255, 255, 255, 255))
     return im
+
+
+SUB_STREAM = "New train rides every day, live 24/7"
+
+
+def stream_card(w=1920, h=1080):
+    """owner 2026-12-16: a subscribe popup in the 24/7 stream every ~18 min. Returns (panel RGBA, x, y): only the
+    panel, so the stream's overlay works on a small image. Bottom-left inside the window (where the long-form card
+    sat), clear of the 'next stop' card, which is top-left."""
+    k = w / 1920
+    ft, fs = font("Bold", int(44 * k)), font("Medium", int(30 * k))
+    probe_d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    pw = probe_d.textlength(TITLE_SHORT, font=ft) + int(40 * k)
+    pad = int(24 * k)
+    bw = int(max(pw, probe_d.textlength(SUB_STREAM, font=fs)) + pad * 2)
+    bh = int(136 * k)
+    im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, bw - 1, bh - 1), int(24 * k), fill=(20, 16, 30, 180))
+    d.rounded_rectangle((pad, int(14 * k), pad + pw, int(74 * k)), int(12 * k), fill=(230, 33, 23, 255))
+    d.text((pad + int(20 * k), int(17 * k)), TITLE_SHORT, font=ft, fill=(255, 255, 255, 255))
+    d.text((pad, int(88 * k)), SUB_STREAM, font=fs, fill=(255, 255, 255, 255))
+    return im, int(235 * k), int(830 * k)
 
 
 def probe(p):
