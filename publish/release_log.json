@@ -1552,5 +1552,53 @@
   "due_at": "2026-12-18T08:30:00-06:00",
   "buffer_post_id": "6b21934b93c5b5ab8e49fb40",
   "media_sha256": "6256d0339bface1ef496feadda059023319233847f83289ebd8d95345730a269"
+ },
+ {
+  "city": "minneapolis",
+  "item": "season_short",
+  "title": "Snowy Christmas Morning in Minneapolis ❄️ Lofi Train #shorts",
+  "due_at": "2026-12-19T08:30:00-06:00",
+  "buffer_post_id": "6b21fd3711a78920f85fba34",
+  "media_sha256": "65942cbbb4eeb4d134d9cfb0000a381b7d835ce405da574f7aa55ebe65866976"
+ },
+ {
+  "city": "banff",
+  "item": "season_short",
+  "title": "Snowy Winter Sunrise in Banff ❄️ Cozy Christmas Lofi #shorts",
+  "due_at": "2026-12-20T08:30:00-06:00",
+  "buffer_post_id": "6b21fd7215fab30c3c4f91b0",
+  "media_sha256": "b4e248893dd43529ea97ae6d8997b31807539567e29d5506c502b3b39c8589d7"
+ },
+ {
+  "city": "seoul",
+  "item": "season_short",
+  "title": "Snowy Winter Evening in Seoul ❄️ Cozy Christmas Lofi #shorts",
+  "due_at": "2026-12-21T08:30:00-06:00",
+  "buffer_post_id": "6b21fd7439263067903928f7",
+  "media_sha256": "65ebeff1a352cefcccccdb5c533a3c2990aae7a0adcc0b9b9e0e78db56f39be1"
+ },
+ {
+  "city": "philadelphia",
+  "item": "season_short",
+  "title": "Snowy Christmas Afternoon in Philadelphia 🎄 Lofi Train #shorts",
+  "due_at": "2026-12-22T08:30:00-06:00",
+  "buffer_post_id": "6b21fd7615fab30c3c4f91b4",
+  "media_sha256": "422c034f3c4fbc8105a4da9be6bb55ffcfae005b390c73d0d4e665d48e3e7132"
+ },
+ {
+  "city": "nyc",
+  "item": "season_short",
+  "title": "Snowy Christmas in New York City 🎄 Cozy Lofi Train #shorts",
+  "due_at": "2026-12-23T08:30:00-06:00",
+  "buffer_post_id": "6b21fd7911a78920f85fc533",
+  "media_sha256": "fc9e10f4b4137616092ffaacc0d433f0341169a6a5db20b5ba603dcd8292487a"
+ },
+ {
+  "city": "anchorage",
+  "item": "season_short",
+  "title": "Snowy Christmas Eve in Alaska ❄️ Anchorage Lofi Train #shorts",
+  "due_at": "2026-12-24T08:30:00-06:00",
+  "buffer_post_id": "6b21fd7bff6a692064658daa",
+  "media_sha256": "154c48d013c495fda8cdd70a8ebdcdd8645d02b172366c209e05e37f9c1c1936"
  }
 ]
