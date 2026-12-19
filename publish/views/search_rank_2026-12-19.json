@@ -1,0 +1,90 @@
+{
+ "taken": "2026-12-19",
+ "method": "YouTube Data API search.list, regionCode US, top 50; positions of Lofi Train POV uploads",
+ "queries": {
+  "lofi train pov": [
+   1,
+   2,
+   10,
+   12,
+   14,
+   15,
+   18,
+   20,
+   21,
+   23,
+   25,
+   26,
+   27,
+   30,
+   31,
+   32,
+   33,
+   34,
+   37,
+   38,
+   41,
+   42,
+   43,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "lofi train": [],
+  "train window lofi": [
+   11,
+   13,
+   14,
+   18,
+   19,
+   25,
+   27,
+   31,
+   32,
+   39,
+   41,
+   47
+  ],
+  "lofi train ride": [
+   30,
+   50
+  ],
+  "train lofi live": [
+   18,
+   27,
+   33,
+   42
+  ],
+  "lofi train 24/7": [
+   34,
+   37,
+   42,
+   45,
+   47,
+   48,
+   50
+  ],
+  "chicago lofi": [
+   33
+  ],
+  "rainy train lofi": [],
+  "snowy train lofi": [
+   17
+  ],
+  "train ride ambience": [],
+  "cozy train ride ambience": [],
+  "snowy train ride ambience": [],
+  "rainy train ride ambience": [],
+  "train window ambience": [],
+  "lofi train ambience": [],
+  "lofi train rain": [],
+  "train window pov": [],
+  "christmas lofi": [],
+  "winter lofi": [],
+  "lofi live stream 24/7": [],
+  "snowy train ride at night": []
+ }
+}
