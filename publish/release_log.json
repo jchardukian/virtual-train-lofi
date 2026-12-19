@@ -1648,5 +1648,21 @@
   "due_at": "2026-12-22T20:30:00-06:00",
   "buffer_post_id": "6b253230860507697dea8431",
   "media_sha256": "3d67f4191ca4e41bafb0aa64fb96455b754f30c4a1ebe287b6d922b048bcfd04"
+ },
+ {
+  "city": "paris",
+  "item": "short_1",
+  "title": "Pink Sky over Paris 🚆 #lofi #paris #shorts",
+  "due_at": "2026-12-23T14:30:00-06:00",
+  "buffer_post_id": "6b260d904d1fecd24a87be0f",
+  "media_sha256": "d7d7e8d9d7e5956b119d90b57b738683dd59175142060874fc36ace0c76adecb"
+ },
+ {
+  "city": "paris",
+  "item": "short_2",
+  "title": "Paris Sunset from the Train 🌅 #lofi #paris #shorts",
+  "due_at": "2026-12-23T20:30:00-06:00",
+  "buffer_post_id": "6b260d924d1fecd24a87be7b",
+  "media_sha256": "6f58845cdd16fd378473c027b14e87d73e96c1e299624c368be874ef1f640cb7"
  }
 ]
