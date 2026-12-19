@@ -1,0 +1,17 @@
+banff
+phoenix_sedona
+pittsburgh
+portland_maine
+prague
+reykjavik
+rio
+salt_lake_city
+santorini
+savannah
+seoul
+singapore
+sydney
+tokyo
+vancouver
+venice
+washington_dc
