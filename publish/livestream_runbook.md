@@ -361,3 +361,12 @@ file, bottom-left inside the window, for 8 s (fades in/out) every 18 min (SUB_EV
 would land on a 'next stop' countdown or tunnel (±15 s) is skipped. If the popup step fails the build carries on without
 it. Fonts ship in assets/fonts (Inter, OFL) because the stream servers lack them; the package list includes
 pipeline/promo_card.py and those fonts. First stream with it: build 2026-12-16-1600 (on air Dec 16 22:00Z).
+
+## Agent tooling after a container reset (2026-12-21)
+- work/secrets/control_key is not in the repo; a fresh container has none. The servers are driven without it through the
+  R2 bucket lofitrain-archive via the Cloudflare API (proxy injects the token): livestream/tools/srv.sh <1|2> <id> <script>
+  writes control/cmd.json / cmd2.json and polls control/out/ / out2/. Health: python3 livestream/tools/h247.py.
+- The RTMP URL for rtmp_<id> comes from the liveStreams API (cdn.ingestionInfo of publish/live247.json stream_id); send it
+  base64 inside the command script, never print it. plan.json / music_used.json for the description: cat them from the
+  server into work/stream/<id>/ before livestream_broadcast.py. stream.tgz: download the current one from R2, swap the
+  exclude file, re-upload (work/music_el is only in the package, not in the repo).
