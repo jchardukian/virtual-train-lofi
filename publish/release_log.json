@@ -1832,5 +1832,65 @@
   "start_s": 109.0,
   "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/24627129032608248f9d3082/seoul_short_season3.mp4",
   "media_sha256": "bb591b86c32c9f91f9050a4dfe08fbc018f80f4d3b8b4bb68e94f82ecc7632c7"
+ },
+ {
+  "city": "nyc",
+  "item": "winter_short_3",
+  "buffer_post_id": "6b2a8895f3df25188819bebd",
+  "title": "New York in the Snow 🗽 Cozy Winter Lofi #shorts",
+  "due_at": "2027-01-13T08:30:00-06:00",
+  "start_s": 39.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/ff4cb0b6056a111a2225178d/nyc_short_season3.mp4",
+  "media_sha256": "8954b84aa5e20720aa0f1548b34ccbc7f9af2d055967f21e7bd70c9101d088c8"
+ },
+ {
+  "city": "reykjavik",
+  "item": "winter_short_3",
+  "buffer_post_id": "6b2a889752db676440bd6472",
+  "title": "Iceland Winter by Train ❄️ Reykjavik Lofi #shorts",
+  "due_at": "2027-01-14T08:30:00-06:00",
+  "start_s": 147.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/6b97f8f646b6c621d3f989f5/reykjavik_short_season3.mp4",
+  "media_sha256": "bf272a40b2603b45b6096ca5c65a4293bf8831cda097d8d0a85eb70c83e324c6"
+ },
+ {
+  "city": "prague",
+  "item": "winter_short_3",
+  "buffer_post_id": "6b2a88991ecaf665dc48cc47",
+  "title": "Prague in the Snow 🏰 Cozy Winter Lofi #shorts",
+  "due_at": "2027-01-15T08:30:00-06:00",
+  "start_s": 148.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/6e63b6bc787d94b3aae05192/prague_short_season3.mp4",
+  "media_sha256": "9b6b6fc7085918d4978b41795681a6f6d96b2bb25f26d5fc21f30001ab0268bf"
+ },
+ {
+  "city": "detroit",
+  "item": "winter_short_3",
+  "buffer_post_id": "6b2a889beaf37000899bab69",
+  "title": "Detroit in the Snow ❄️ Cozy Winter Lofi #shorts",
+  "due_at": "2027-01-16T08:30:00-06:00",
+  "start_s": 24.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/07eac2f4d8f481c200c21bfd/detroit_short_season3.mp4",
+  "media_sha256": "ca7c83cf7f5aabea73d8389d82d17b55c88fea0058011cbf12deb4a57d290237"
+ },
+ {
+  "city": "philadelphia",
+  "item": "winter_short_3",
+  "buffer_post_id": "6b2a889c52db676440bd64ac",
+  "title": "Winter Train Ride in Philadelphia ❄️ Lofi #shorts",
+  "due_at": "2027-01-17T08:30:00-06:00",
+  "start_s": 111.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/89d11760c56b4a7b42f35654/philadelphia_short_season3.mp4",
+  "media_sha256": "4aa4156c902e11e85a249015664cd56e8a7126df28454ad38bc8f71860c9efa0"
+ },
+ {
+  "city": "anchorage",
+  "item": "winter_short_3",
+  "buffer_post_id": "6b2a889eeaf37000899babfa",
+  "title": "Snowy Mountains of Alaska ❄️ Lofi Train #shorts",
+  "due_at": "2027-01-18T08:30:00-06:00",
+  "start_s": 133.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/70f4e6c59f9429fcc2cc1757/anchorage_short_season3.mp4",
+  "media_sha256": "39761060fbb275777c702714be3a7b0ffe3b9fe9f3bdd5ab892103b581352e79"
  }
 ]
