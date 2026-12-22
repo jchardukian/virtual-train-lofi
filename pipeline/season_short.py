@@ -38,6 +38,9 @@ def pick_third(master, used, rs):
 
 def main():
     city, due, title, summary, hashtags = sys.argv[1:6]
+    # owner 2026-12-22: snowy winter Shorts through January. --round N cuts the N-th extra window (round 1 = the
+    # December season Short); every earlier round's window counts as used, so each round shows a new part of the ride.
+    rnd = int(sys.argv[sys.argv.index("--round") + 1]) if "--round" in sys.argv else 1
     limits = json.loads((ROOT / "publish/limits.json").read_text())
     used_music = json.loads((ROOT / "data/music/used.json").read_text())[city]
     D = ROOT / f"output/cities/{city}/illustrated"
@@ -49,9 +52,12 @@ def main():
                                     "-of", "csv=p=0", str(m)], capture_output=True, text=True, check=True).stdout.strip().split(","))
     rs = w // 1920
     s2 = float((D / "SHORT2_START").read_text()) if (D / "SHORT2_START").exists() else 100.0
-    start, diff = pick_third(m, [2.0, s2], rs)
+    used = [2.0, s2]
+    for _ in range(rnd - 1):
+        used.append(pick_third(m, used, rs)[0])
+    start, diff = pick_third(m, used, rs)
     print(f"{city}: season Short starts at {start:.0f} s (diff {diff:.1f} vs Shorts at 2 and {s2:.0f} s)", file=sys.stderr)
-    out = D / f"{city}_illustrated_vertical_season.mp4"
+    out = D / f"{city}_illustrated_vertical_season{'' if rnd == 1 else rnd}.mp4"
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", str(start), "-i", str(m), "-t", str(LEN),
                     "-filter_complex", f"[0:v]crop={608 * rs}:{h}:{656 * rs}:0,scale=1080:1920:flags=lanczos,fade=t=in:d=0.5,"
                     "fade=t=out:st=24.3:d=0.7[v];[0:a]afade=t=in:d=0.5,afade=t=out:st=24:d=1,loudnorm=I=-16:TP=-1.5:LRA=11,"
@@ -64,7 +70,7 @@ def main():
     built = R.sha(out)
     fc = R.carded(out, short=True)
     want = R.sha(fc)
-    key = f"{secrets.token_hex(12)}/{city}_short_season.mp4"
+    key = f"{secrets.token_hex(12)}/{city}_short_season{'' if rnd == 1 else rnd}.mp4"
     R.cf("PUT", f"lofitrain-delivery/objects/{key}", fc.read_bytes(), "video/mp4")
     fc.unlink()
     url = f"{R.DELIVERY}/{key}"
@@ -78,7 +84,7 @@ def main():
                         limits["channel_blurb"], R.FOOTAGE + "\n" + R.credit(songs, "Trimmed."), hashtags])
     if "AI" in (text + " " + title).replace("-", " ").split():
         sys.exit("Short text mentions AI")
-    print(json.dumps({"city": city, "item": "season_short", "title": title, "text": text, "url": url, "due_at": due,
+    print(json.dumps({"city": city, "item": "season_short" if rnd == 1 else f"winter_short_{rnd}", "title": title, "text": text, "url": url, "due_at": due,
                       "start_s": start, "media_sha256": want, "built_sha256": built, "links_to": R.STREAM,
                       "preview": str(out)}, ensure_ascii=False, indent=1))
 
