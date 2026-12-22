@@ -1802,5 +1802,35 @@
   "start_s": 108.0,
   "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/ad84ffec099d4433c1333bac/anchorage_short_season2.mp4",
   "media_sha256": "0b8d8c5792a41fcdc2c8a6fac983e1a00114e2531186974e1897bc008fd4098f"
+ },
+ {
+  "city": "banff",
+  "item": "winter_short_3",
+  "buffer_post_id": "6b2a03a1b73269c56621433b",
+  "title": "Winter Train Ride through Banff 🏔️ Snowy Lofi #shorts",
+  "due_at": "2027-01-10T08:30:00-06:00",
+  "start_s": 145.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/a433a17d974b96b877275a54/banff_short_season3.mp4",
+  "media_sha256": "ede3082a8a1496744e6d31705b2dbacadad77760e2465004db519b2ec0dde150"
+ },
+ {
+  "city": "minneapolis",
+  "item": "winter_short_3",
+  "buffer_post_id": "6b2a03a5b3b57be55d1c8b2f",
+  "title": "Winter Morning in Minneapolis ❄️ Cozy Lofi #shorts",
+  "due_at": "2027-01-11T08:30:00-06:00",
+  "start_s": 20.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/f18e34c3a3bdab517a075310/minneapolis_short_season3.mp4",
+  "media_sha256": "8b856dce38febdd70d5fc3bbc72e59f8836baf9a549fa1196e9579c676d2685f"
+ },
+ {
+  "city": "seoul",
+  "item": "winter_short_3",
+  "buffer_post_id": "6b2a03a98ce2727aa1207813",
+  "title": "Winter Night in Seoul ❄️ Snowy Lofi Train #shorts",
+  "due_at": "2027-01-12T08:30:00-06:00",
+  "start_s": 109.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/24627129032608248f9d3082/seoul_short_season3.mp4",
+  "media_sha256": "bb591b86c32c9f91f9050a4dfe08fbc018f80f4d3b8b4bb68e94f82ecc7632c7"
  }
 ]
