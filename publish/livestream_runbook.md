@@ -370,3 +370,5 @@ pipeline/promo_card.py and those fonts. First stream with it: build 2026-12-16-1
   base64 inside the command script, never print it. plan.json / music_used.json for the description: cat them from the
   server into work/stream/<id>/ before livestream_broadcast.py. stream.tgz: download the current one from R2, swap the
   exclude file, re-upload (work/music_el is only in the package, not in the repo).
+- 2026-12-22 Buffer connector change: create_post no longer takes a video URL. First upload_asset(url=<r2.dev vertical>)
+  for each Short, then attach {video:{id:<asset id>}}. (Needed the owner to remove and re-add the Buffer connector.)

@@ -1696,5 +1696,21 @@
   "due_at": "2026-12-25T20:30:00-06:00",
   "buffer_post_id": "6b289597e5e3a1422b456565",
   "media_sha256": "168ecdac51eb655e7f18775a727166cd12893c8fcdf21b7ad36961f24ea87b0a"
+ },
+ {
+  "city": "sydney",
+  "date": "2026-12-26",
+  "item": "short_1",
+  "buffer_post_id": "6b29ebf98ce2727aa118da4f",
+  "title": "Sydney by Train 🚆 #lofi #sydney #shorts",
+  "due_at": "2026-12-26T14:30:00-06:00"
+ },
+ {
+  "city": "sydney",
+  "date": "2026-12-26",
+  "item": "short_2",
+  "buffer_post_id": "6b29ec00b3fbd43a63ad0e55",
+  "title": "Summer Christmas in Sydney ☀️ #lofi #sydney #shorts",
+  "due_at": "2026-12-26T20:30:00-06:00"
  }
 ]
