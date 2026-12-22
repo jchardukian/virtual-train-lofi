@@ -1712,5 +1712,95 @@
   "buffer_post_id": "6b29ec00b3fbd43a63ad0e55",
   "title": "Summer Christmas in Sydney ☀️ #lofi #sydney #shorts",
   "due_at": "2026-12-26T20:30:00-06:00"
+ },
+ {
+  "city": "banff",
+  "item": "winter_short_2",
+  "buffer_post_id": "6b2a00a28ce2727aa11fa12c",
+  "title": "Snowy Winter Morning in Banff ❄️ Lofi Train #shorts",
+  "due_at": "2027-01-01T08:30:00-06:00",
+  "start_s": 24.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/18efc1b92ad09f0d1e2daaca/banff_short_season2.mp4",
+  "media_sha256": "fbda3505d651c85f6942ae4faef7898b585a0fe986adb660ce3fa588f68b643c"
+ },
+ {
+  "city": "minneapolis",
+  "item": "winter_short_2",
+  "buffer_post_id": "6b2a00aa63db521ce12233fb",
+  "title": "Snow Day in Minneapolis ❄️ Cozy Lofi Train #shorts",
+  "due_at": "2027-01-02T08:30:00-06:00",
+  "start_s": 66.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/7d5ed534cf77ab874767eeb6/minneapolis_short_season2.mp4",
+  "media_sha256": "f9e5fbd084994d064cece28e867698a5a144e3405b28ffb1820fb0b062950894"
+ },
+ {
+  "city": "seoul",
+  "item": "winter_short_2",
+  "buffer_post_id": "6b2a00ae8ce2727aa11fa615",
+  "title": "Snowfall in Seoul ❄️ Cozy Winter Lofi #shorts",
+  "due_at": "2027-01-03T08:30:00-06:00",
+  "start_s": 78.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/fa7bc633f2414ad1b313b88e/seoul_short_season2.mp4",
+  "media_sha256": "d4a57e8abed77f7fae7e1da3faf3aa5f0d3ab5e8a36f25c3cef66b0d1d858e03"
+ },
+ {
+  "city": "nyc",
+  "item": "winter_short_2",
+  "buffer_post_id": "6b2a00b1b73269c566205aeb",
+  "title": "Snowy Winter Day in New York ❄️ Lofi Train #shorts",
+  "due_at": "2027-01-04T08:30:00-06:00",
+  "start_s": 53.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/a51e62d289caf35ffaebe201/nyc_short_season2.mp4",
+  "media_sha256": "68e25a749e1ca615ca96fd810b52f9b127569110812ffa091bcccb032b8df325"
+ },
+ {
+  "city": "reykjavik",
+  "item": "winter_short_2",
+  "buffer_post_id": "6b2a00ba8ce2727aa11fa62b",
+  "title": "Northern Lights over Snowy Reykjavik ❄️ Lofi #shorts",
+  "due_at": "2027-01-05T08:30:00-06:00",
+  "start_s": 26.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/7c5bdc125b98e4665fe90639/reykjavik_short_season2.mp4",
+  "media_sha256": "5aad0020b7f23b2450fa70f97554a9ffb0c081df7dcd521b21c0c49166c16b0b"
+ },
+ {
+  "city": "prague",
+  "item": "winter_short_2",
+  "buffer_post_id": "6b2a00c0b3b57be55d1bc816",
+  "title": "Snowy Winter in Prague ❄️ Cozy Lofi Train #shorts",
+  "due_at": "2027-01-06T08:30:00-06:00",
+  "start_s": 25.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/3d4bd14d9cc6596f9a3f6693/prague_short_season2.mp4",
+  "media_sha256": "3dd326b2db301b44e5dc2b3e18319a4d9e06a0e1c74f30b2d3c4dd671843bb48"
+ },
+ {
+  "city": "detroit",
+  "item": "winter_short_2",
+  "buffer_post_id": "6b2a00c18ce2727aa11fa745",
+  "title": "Snowy Winter Night in Detroit ❄️ Lofi Train #shorts",
+  "due_at": "2027-01-07T08:30:00-06:00",
+  "start_s": 40.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/b4c9108acda34a8402b4bd41/detroit_short_season2.mp4",
+  "media_sha256": "bc074953980de70941d6633ab6100cb412a193b414e2fd48dae3d9317740f06a"
+ },
+ {
+  "city": "philadelphia",
+  "item": "winter_short_2",
+  "buffer_post_id": "6b2a00c58ce2727aa11fa7df",
+  "title": "Snow Day in Philadelphia ❄️ Cozy Lofi Train #shorts",
+  "due_at": "2027-01-08T08:30:00-06:00",
+  "start_s": 82.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/83cdb37f1559fd6fde24ea74/philadelphia_short_season2.mp4",
+  "media_sha256": "042637491ebe9eed604ca5b19bd6c353840f103f3e08200479846752ede9f920"
+ },
+ {
+  "city": "anchorage",
+  "item": "winter_short_2",
+  "buffer_post_id": "6b2a00c9b3b57be55d1bcca9",
+  "title": "Alaska Winter by Train ❄️ Anchorage Lofi #shorts",
+  "due_at": "2027-01-09T08:30:00-06:00",
+  "start_s": 108.0,
+  "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/ad84ffec099d4433c1333bac/anchorage_short_season2.mp4",
+  "media_sha256": "0b8d8c5792a41fcdc2c8a6fac983e1a00114e2531186974e1897bc008fd4098f"
  }
 ]

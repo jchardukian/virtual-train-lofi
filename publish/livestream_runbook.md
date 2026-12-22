@@ -372,3 +372,6 @@ pipeline/promo_card.py and those fonts. First stream with it: build 2026-12-16-1
   exclude file, re-upload (work/music_el is only in the package, not in the repo).
 - 2026-12-22 Buffer connector change: create_post no longer takes a video URL. First upload_asset(url=<r2.dev vertical>)
   for each Short, then attach {video:{id:<asset id>}}. (Needed the owner to remove and re-add the Buffer connector.)
+- 2026-12-22 owner: "do the snowy winter shorts in january". One winter Short per day at 08:30 CT from the 9 snowy cities
+  (pipeline/season_short.py --round N: each round cuts a part of the ride no earlier Short showed). Round 2 = Jan 1-9
+  (scheduled, release_log item winter_short_2), round 3 = Jan 10-18 (winter_short_3). No Christmas wording in January.
