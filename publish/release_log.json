@@ -1892,5 +1892,21 @@
   "start_s": 133.0,
   "url": "https://pub-a7aa0de9fe59416c8b4a6db9cefd6a22.r2.dev/70f4e6c59f9429fcc2cc1757/anchorage_short_season3.mp4",
   "media_sha256": "39761060fbb275777c702714be3a7b0ffe3b9fe9f3bdd5ab892103b581352e79"
+ },
+ {
+  "city": "los_angeles",
+  "date": "2026-12-27",
+  "item": "short_1",
+  "buffer_post_id": "6b2b37500e2d6912ecc8a430",
+  "title": "Los Angeles by Train 🚆 #lofi #losangeles #shorts",
+  "due_at": "2026-12-27T14:30:00-06:00"
+ },
+ {
+  "city": "los_angeles",
+  "date": "2026-12-27",
+  "item": "short_2",
+  "buffer_post_id": "6b2b3754c966e5f43c010b5e",
+  "title": "Golden Sunset in Los Angeles 🌴 #lofi #losangeles #shorts",
+  "due_at": "2026-12-27T20:30:00-06:00"
  }
 ]
