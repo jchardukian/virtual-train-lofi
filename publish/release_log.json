@@ -1988,5 +1988,21 @@
   "buffer_post_id": "6b2fc6b26a8dfd2bf73caa77",
   "title": "Hillside Ride in Lisbon 🇵🇹 #lofi #lisbon #shorts",
   "due_at": "2027-01-01T20:30:00-06:00"
+ },
+ {
+  "city": "boston",
+  "date": "2027-01-02",
+  "item": "short_1",
+  "buffer_post_id": "6b303c6408ffecf39ea7f825",
+  "title": "Boston by Train 🚆 #lofi #boston #shorts",
+  "due_at": "2027-01-02T14:30:00-06:00"
+ },
+ {
+  "city": "boston",
+  "date": "2027-01-02",
+  "item": "short_2",
+  "buffer_post_id": "6b303e9be8ca6160c7fcd827",
+  "title": "Riverside Ride in Boston 🍁 #lofi #boston #shorts",
+  "due_at": "2027-01-02T20:30:00-06:00"
  }
 ]
