@@ -1972,5 +1972,21 @@
   "buffer_post_id": "6b2f29801190b2fe84d82058",
   "title": "Mediterranean Ride in Barcelona 🇪🇸 #lofi #barcelona #shorts",
   "due_at": "2026-12-31T20:30:00-06:00"
+ },
+ {
+  "city": "lisbon",
+  "date": "2027-01-01",
+  "item": "short_1",
+  "buffer_post_id": "6b2fc4c99150bd720ab34d22",
+  "title": "Lisbon by Train 🚆 #lofi #lisbon #shorts",
+  "due_at": "2027-01-01T14:30:00-06:00"
+ },
+ {
+  "city": "lisbon",
+  "date": "2027-01-01",
+  "item": "short_2",
+  "buffer_post_id": "6b2fc6b26a8dfd2bf73caa77",
+  "title": "Hillside Ride in Lisbon 🇵🇹 #lofi #lisbon #shorts",
+  "due_at": "2027-01-01T20:30:00-06:00"
  }
 ]
