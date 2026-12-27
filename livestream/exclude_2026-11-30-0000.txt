@@ -1,0 +1,8 @@
+banff
+pittsburgh
+santorini
+seoul
+tokyo
+vancouver
+venice
+washington_dc

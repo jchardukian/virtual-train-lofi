@@ -1,0 +1,12 @@
+banff
+pittsburgh
+salt_lake_city
+santorini
+savannah
+seoul
+singapore
+sydney
+tokyo
+vancouver
+venice
+washington_dc
