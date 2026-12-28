@@ -375,3 +375,12 @@ pipeline/promo_card.py and those fonts. First stream with it: build 2026-12-16-1
 - 2026-12-22 owner: "do the snowy winter shorts in january". One winter Short per day at 08:30 CT from the 9 snowy cities
   (pipeline/season_short.py --round N: each round cuts a part of the ride no earlier Short showed). Round 2 = Jan 1-9
   (scheduled, release_log item winter_short_2), round 3 = Jan 10-18 (winter_short_3). All 18 scheduled 2026-12-22.
+- 2026-12-28 incident (stream stayed on air): the Dec 28 06Z run started the 22Z build on server 2 (wrong: Dec 28 22Z is
+  index 94, even -> server 1). Two builds on server 2 made 2026-12-28-0800's assembly 8 h long; it was not ready at 14Z.
+  Fix used: server 1 replayed its 0000 file from 13:59:15 (lofi-bridge, hard link kept from the guard's delete) and
+  stopped on an R2 flag (control/bridge_stop) that server 2 set when its file was ready; server 2 held its key until
+  40 s after the flag (handover 14:15Z, health good throughout). Then: server 1 pushes the 0000 file again as slot
+  2026-12-28-1600 (/usr/local/bin/lofi-push.sh = stream_day's push part), and the server 2 build becomes slot
+  2026-12-29-0000 (lofi-rename on server 2 renames work/stream/2026-12-28-1600 when its file is ready, starts
+  lofi-stream/lofi-guard-2026-12-29-0000). Rule: compute the build server from the index every time, never by
+  alternation from memory; the template's last status line must show the previous unit on that server inactive.
