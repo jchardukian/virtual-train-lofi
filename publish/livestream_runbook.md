@@ -384,3 +384,5 @@ pipeline/promo_card.py and those fonts. First stream with it: build 2026-12-16-1
   2026-12-29-0000 (lofi-rename on server 2 renames work/stream/2026-12-28-1600 when its file is ready, starts
   lofi-stream/lofi-guard-2026-12-29-0000). Rule: compute the build server from the index every time, never by
   alternation from memory; the template's last status line must show the previous unit on that server inactive.
+- 2026-12-28 savannah: short_2 vertical failed the check (floating track across the sky, ~75% sky, garbled buildings);
+  not released. Washington DC took its Jan 5 place. Savannah needs a fix of that part before release.
