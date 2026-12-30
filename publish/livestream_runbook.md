@@ -386,3 +386,14 @@ pipeline/promo_card.py and those fonts. First stream with it: build 2026-12-16-1
   alternation from memory; the template's last status line must show the previous unit on that server inactive.
 - 2026-12-28 savannah: short_2 vertical failed the check (floating track across the sky, ~75% sky, garbled buildings);
   not released. Washington DC took its Jan 5 place. Savannah needs a fix of that part before release.
+
+## 2026-12-30 owner: two-city Shorts, Savannah/SLC fixed, no new cities until mid-January
+- All built cities are released (last: Rio Jan 14). Owner: no new cities until mid-January; instead of re-running
+  cities, post TWO-CITY Shorts: city A, the next-stop tunnel, city B (pipeline/combo_short.py; subscribe card on all).
+- Savannah and Salt Lake City fixed with pipeline/zoom_short.py (bottom-anchored zoom drops the empty sky / floating
+  viaduct span). Each ride only had one good window, so each got ONE Short (SLC Jan 15, Savannah Jan 16) and the
+  day's other slot is a combo.
+- Scheduled combos Jan 15-21 (see release_log item combo_short). The san_diego and san_francisco masters in the
+  archive FAIL verification (fetch_master.sh) - re-archive them before using either.
+- combo_short.py stdout starts with tunnel_transition's "wrote ..." line; parse the JSON from the first "{".
+- Locally needs opencv-python-headless and work/illus/frame.png (= assets_illustrated/chicago/frame.png).
