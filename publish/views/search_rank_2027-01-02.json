@@ -1,0 +1,22 @@
+lofi train pov -> ours at [1, 2, 3, 5, 7, 8, 13, 17, 19, 20, 22, 24, 25, 26, 27, 29, 30, 31, 32, 33, 37, 39, 42, 43, 45, 48, 49, 50]
+lofi train -> ours at not in top 50
+train window lofi -> ours at [21, 27, 39, 42, 43, 44, 47]
+lofi train ride -> ours at [39, 42, 44, 48]
+train lofi live -> ours at [5, 31, 44]
+lofi train 24/7 -> ours at [20, 26, 29, 45, 49]
+chicago lofi -> ours at not in top 50
+rainy train lofi -> ours at not in top 50
+snowy train lofi -> ours at [16]
+train ride ambience -> ours at not in top 50
+cozy train ride ambience -> ours at not in top 50
+snowy train ride ambience -> ours at not in top 50
+rainy train ride ambience -> ours at not in top 50
+train window ambience -> ours at not in top 50
+lofi train ambience -> ours at not in top 50
+lofi train rain -> ours at not in top 50
+train window pov -> ours at not in top 50
+christmas lofi -> ours at not in top 50
+winter lofi -> ours at not in top 50
+lofi live stream 24/7 -> ours at not in top 50
+snowy train ride at night -> ours at not in top 50
+{"lofi train pov": [1, 2, 3, 5, 7, 8, 13, 17, 19, 20, 22, 24, 25, 26, 27, 29, 30, 31, 32, 33, 37, 39, 42, 43, 45, 48, 49, 50], "lofi train": [], "train window lofi": [21, 27, 39, 42, 43, 44, 47], "lofi train ride": [39, 42, 44, 48], "train lofi live": [5, 31, 44], "lofi train 24/7": [20, 26, 29, 45, 49], "chicago lofi": [], "rainy train lofi": [], "snowy train lofi": [16], "train ride ambience": [], "cozy train ride ambience": [], "snowy train ride ambience": [], "rainy train ride ambience": [], "train window ambience": [], "lofi train ambience": [], "lofi train rain": [], "train window pov": [], "christmas lofi": [], "winter lofi": [], "lofi live stream 24/7": [], "snowy train ride at night": []}
